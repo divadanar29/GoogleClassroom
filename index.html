@@ -1,199 +1,2004 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><title>Prototype Classroom – db_classroom Kelompok 4</title>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Classroom – Prototype db_classroom Kelompok 4</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f6f7fb;--sf:#fff;--tx:#1f2430;--mu:#6b7280;--bd:#e2e5ee;--ac:#c8102e;--ac2:#fde8ec;--ok:#15803d;--wn:#b45309;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161c;--sf:#1e2129;--tx:#eceef4;--mu:#9aa1b2;--bd:#303541;--ac:#ff5a72;--ac2:#3a1f26;--ok:#4ade80;--wn:#fbbf24;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14161c;--sf:#1e2129;--tx:#eceef4;--mu:#9aa1b2;--bd:#303541;--ac:#ff5a72;--ac2:#3a1f26;--ok:#4ade80;--wn:#fbbf24;color-scheme:dark}
-*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:var(--sf);border-bottom:1px solid var(--bd);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:10}
-.logo{font-weight:700;color:var(--ac);cursor:pointer}.sp{flex:1}
-.roles{display:flex;gap:4px;background:var(--bg);padding:3px;border-radius:999px}
-.roles button{border:0;background:none;color:var(--mu);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit}
-.roles button.on{background:var(--ac);color:#fff}
-select{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;font:inherit;max-width:190px}
-main{max-width:960px;margin:0 auto;padding:18px 16px 60px}
-h2{margin:4px 0 14px;font-size:20px}h3{margin:0 0 6px;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px}
-.card.click{cursor:pointer}.card.click:hover{border-color:var(--ac)}
-.cover{height:54px;margin:-14px -14px 10px;border-radius:12px 12px 0 0;background:linear-gradient(120deg,var(--ac),#7a1d2e)}
-.mu{color:var(--mu);font-size:13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-button.b{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
-button.g{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
-input,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font:inherit}
-label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--bd);margin:12px 0 16px;overflow-x:auto}
-.tabs button{border:0;background:none;color:var(--mu);padding:10px 14px;font:inherit;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
-.tabs button.on{color:var(--ac);border-color:var(--ac);font-weight:600}
-.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--ac2);color:var(--ac);white-space:nowrap}
-.tag.ok{background:transparent;border:1px solid var(--ok);color:var(--ok)}.tag.wn{background:transparent;border:1px solid var(--wn);color:var(--wn)}
-.stack>*+*{margin-top:12px}.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--bd);font-size:14px;vertical-align:top}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}.stats b{font-size:22px;display:block}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
-#modal .card{width:100%;max-width:440px}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:999px;display:none;z-index:30}
-.code{font:600 17px ui-monospace,monospace;letter-spacing:2px;color:var(--ac)}
-</style></head><body>
-<header><span class="logo" onclick="go('home')">📚 Classroom</span><span class="sp"></span><span id="me"></span><button class="g" id="out" onclick="logout()" style="display:none">Keluar</button></header>
-<main id="app"></main><div id="modal" onclick="if(event.target===this)closeM()"><div class="card" id="mbox"></div></div><div id="toast"></div>
+:root{
+  --bg:#ffffff;
+  --bg-soft:#f8f9fa;
+  --bg-tint:#f1f3f4;
+  --sf:#ffffff;
+  --tx:#3c4043;
+  --tx-strong:#202124;
+  --mu:#5f6368;
+  --bd:#dadce0;
+  --bd-light:#e8eaed;
+  --ac:#1a73e8;
+  --ac-hover:#1765cc;
+  --ac-soft:#e8f0fe;
+  --ok:#137333;
+  --ok-soft:#e6f4ea;
+  --wn:#b06000;
+  --wn-soft:#fef7e0;
+  --err:#c5221f;
+  --err-soft:#fce8e6;
+  --shadow:0 1px 2px 0 rgba(60,64,67,.3),0 2px 6px 2px rgba(60,64,67,.15);
+  --shadow-sm:0 1px 2px 0 rgba(60,64,67,.18);
+  --shadow-lg:0 8px 28px rgba(60,64,67,.25);
+  --sidebar-w:280px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background-color:#f3f6fb;
+  background-image:
+    radial-gradient(at 8% 12%, rgba(26,115,232,.11) 0px, transparent 42%),
+    radial-gradient(at 92% 18%, rgba(24,128,56,.10) 0px, transparent 40%),
+    radial-gradient(at 82% 88%, rgba(251,188,4,.10) 0px, transparent 44%),
+    radial-gradient(at 15% 85%, rgba(147,52,230,.07) 0px, transparent 40%),
+    radial-gradient(rgba(60,64,67,.085) 1px, transparent 1px);
+  background-size:100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+  background-attachment:fixed;
+  color:var(--tx);
+  font:14px/1.55 Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Top App Bar */
+header.topbar{
+  height:64px;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--bd);
+  padding:0 16px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  position:sticky;
+  top:0;
+  z-index:35;
+}
+.icon-btn{
+  width:42px;height:42px;border-radius:50%;border:0;background:transparent;
+  color:var(--mu);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  font-size:20px;transition:background .15s,color .15s;flex-shrink:0;position:relative;
+}
+.icon-btn:hover{background:var(--bg-tint);color:var(--tx-strong)}
+.brand{
+  display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;
+  color:var(--mu);font-size:20px;font-weight:500;letter-spacing:-.2px;
+}
+.brand:hover .brand-txt{color:var(--ok)}
+.brand-crumb{display:flex;align-items:center;gap:6px;min-width:0}
+.brand-crumb .sep{color:var(--mu);font-size:18px;font-weight:400}
+.brand-crumb .cname{font-size:15px;font-weight:500;color:var(--tx-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.sp{flex:1}
+.user-chip{
+  display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;
+  border:1px solid var(--bd);border-radius:999px;background:var(--bg-soft);
+}
+.avatar{
+  width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:600;font-size:13px;flex-shrink:0;text-transform:uppercase;letter-spacing:.3px;
+}
+.avatar.lg{width:72px;height:72px;font-size:26px;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.avatar.sm{width:28px;height:28px;font-size:11px}
+
+/* Class Sub-Tabs Bar */
+.subtabs-wrap{
+  background:var(--sf);
+  border-bottom:1px solid var(--bd);
+  position:sticky;
+  top:64px;
+  z-index:25;
+  display:flex;
+  justify-content:center;
+  padding:0 12px;
+  overflow-x:auto;
+}
+.subtabs{display:flex;gap:2px}
+.subtabs button{
+  border:0;background:none;color:var(--mu);padding:15px 18px;
+  font:500 14px/1 inherit;
+  cursor:pointer;position:relative;white-space:nowrap;transition:background .15s,color .15s;
+}
+.subtabs button:hover{background:var(--bg-soft);color:var(--tx-strong)}
+.subtabs button.on{color:var(--ac);font-weight:600}
+.subtabs button.on::after{
+  content:"";position:absolute;left:10px;right:10px;bottom:0;height:3.5px;
+  border-radius:4px 4px 0 0;background:var(--ac);
+}
+
+/* Shell Layout with Sidebar */
+.shell{display:flex;min-height:calc(100vh - 64px)}
+aside.sidebar{
+  width:var(--sidebar-w);
+  border-right:1px solid var(--bd);
+  background:var(--sf);
+  padding:12px 12px 28px 0;
+  flex-shrink:0;
+  transition:margin-left .22s cubic-bezier(.4,0,.2,1);
+}
+aside.sidebar.collapsed{margin-left:calc(-1 * var(--sidebar-w))}
+.nav-item{
+  display:flex;align-items:center;gap:14px;padding:10px 16px 10px 22px;
+  border-radius:0 999px 999px 0;cursor:pointer;color:var(--tx);font-weight:500;
+  border:0;background:none;width:100%;text-align:left;font-family:inherit;font-size:14px;
+  transition:background .12s;
+}
+.nav-item:hover{background:var(--bg-tint)}
+.nav-item.on{background:var(--ac-soft);color:var(--ac);font-weight:600}
+.nav-label{
+  font-size:11.5px;font-weight:600;color:var(--mu);padding:14px 22px 6px;
+  letter-spacing:.5px;text-transform:uppercase;
+}
+.nav-div{height:1px;background:var(--bd-light);margin:8px 0 8px 16px}
+.nav-sub{font-size:12px;color:var(--mu);font-weight:400;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge-cnt{
+  margin-left:auto;background:var(--wn-soft);color:var(--wn);
+  font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;
+}
+
+main#app{flex:1;min-width:0;padding:24px 28px 80px;background:transparent}
+.container{max-width:1080px;margin:0 auto}
+.container-narrow{max-width:940px;margin:0 auto}
+
+/* Typography & Utility */
+h1,h2,h3,h4{color:var(--tx-strong);font-weight:500}
+h2{margin:0 0 14px;font-size:21px;letter-spacing:-.2px}
+h3{margin:0 0 8px;font-size:16px}
+.mu{color:var(--mu);font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.stack>*+*{margin-top:14px}
+.scroll{overflow-x:auto}
+
+/* Buttons */
+button.b{
+  background:var(--ac);color:#fff;border:0;border-radius:6px;padding:9px 18px;
+  font:500 14px/1.2 inherit;cursor:pointer;transition:background .15s,box-shadow .15s;
+}
+button.b:hover{background:var(--ac-hover);box-shadow:var(--shadow-sm)}
+button.b.pill{border-radius:999px;padding:10px 20px;box-shadow:var(--shadow-sm)}
+button.g{
+  background:#fff;border:1px solid var(--bd);color:var(--tx);border-radius:6px;
+  padding:8px 14px;font:500 13px/1.2 inherit;cursor:pointer;transition:background .15s;
+}
+button.g:hover{background:var(--bg-tint)}
+button.danger{
+  background:#fff;border:1px solid #f5c2c0;color:var(--err);border-radius:6px;
+  padding:8px 14px;font:500 13px/1.2 inherit;cursor:pointer;
+}
+button.danger:hover{background:var(--err-soft)}
+
+/* Inputs & Search */
+input,textarea,select{
+  width:100%;background:#fff;color:var(--tx-strong);border:1px solid var(--bd);
+  border-radius:6px;padding:9px 12px;font:14px/1.4 inherit;outline:none;transition:border-color .15s,box-shadow .15s;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(26,115,232,.14)}
+label{display:block;font-size:13px;font-weight:500;color:var(--tx);margin:10px 0 4px}
+select.inline{width:auto;min-width:170px}
+.search-box{
+  position:relative;max-width:260px;width:100%;
+}
+.search-box input{
+  padding-left:34px;border-radius:999px;background:var(--bg-soft);border-color:transparent;
+}
+.search-box input:focus{background:#fff;border-color:var(--ac)}
+.search-box span{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:14px;pointer-events:none;
+}
+
+/* Cards */
+.card{
+  background:rgba(255,255,255,.96);border:1px solid var(--bd);border-radius:10px;padding:18px 20px;box-shadow:0 2px 6px rgba(60,64,67,.06);
+}
+.card.click{cursor:pointer;transition:box-shadow .16s,border-color .16s}
+.card.click:hover{box-shadow:var(--shadow);border-color:#c6c9ce}
+
+/* Classroom Style Class Cards */
+.class-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:22px;
+}
+.cls-card{
+  background:#fff;border:1px solid var(--bd);border-radius:8px;overflow:hidden;
+  display:flex;flex-direction:column;cursor:pointer;transition:box-shadow .18s;
+  min-height:270px;
+}
+.cls-card:hover{box-shadow:var(--shadow)}
+.cls-banner{
+  height:104px;padding:16px 18px 14px;color:#fff;position:relative;
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+}
+.cls-banner svg.art{
+  position:absolute;right:-6px;bottom:-6px;width:150px;height:108px;opacity:.22;pointer-events:none;
+}
+.cls-title{
+  font-size:20px;font-weight:500;color:#fff;
+  margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:1;max-width:85%;
+}
+.cls-card:hover .cls-title{text-decoration:underline}
+.cls-sub{font-size:13px;color:rgba(255,255,255,.94);position:relative;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cls-avatar-wrap{
+  position:relative;height:0;display:flex;justify-content:flex-end;padding-right:16px;z-index:2;
+}
+.cls-avatar-wrap .avatar{margin-top:-36px;border:3px solid #fff}
+.cls-body{
+  flex:1;padding:18px 18px 12px;font-size:13px;color:var(--mu);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.cls-foot{
+  border-top:1px solid var(--bd-light);padding:8px 12px;display:flex;justify-content:space-between;align-items:center;
+  background:#fff;
+}
+
+/* Class Hero Banner */
+.hero-banner{
+  border-radius:8px;padding:24px 26px 20px;color:#fff;min-height:192px;
+  display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;
+  margin-bottom:20px;
+}
+.hero-banner svg.art{
+  position:absolute;right:12px;bottom:-10px;width:270px;height:190px;opacity:.2;pointer-events:none;
+}
+.hero-banner h1{color:#fff;font-size:30px;margin:0 0 4px;position:relative;z-index:1}
+.hero-banner .hero-sub{color:rgba(255,255,255,.94);font-size:16px;position:relative;z-index:1}
+.hero-banner .hero-desc{color:rgba(255,255,255,.88);font-size:13px;margin-top:6px;position:relative;z-index:1;max-width:680px}
+
+/* Stream 2-Column Layout */
+.stream-layout{display:grid;grid-template-columns:235px 1fr;gap:20px;align-items:start}
+.stream-item{
+  display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--bd);
+  border-radius:8px;padding:15px 18px;cursor:pointer;transition:box-shadow .15s,background .15s;
+}
+.stream-item:hover{background:var(--bg-soft);box-shadow:var(--shadow-sm)}
+.stream-ico{
+  width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:18px;flex-shrink:0;
+}
+
+/* Stats & Charts Grid */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px;
+}
+.stat-card{
+  background:rgba(255,255,255,.96);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;
+  position:relative;overflow:hidden;box-shadow:0 2px 6px rgba(60,64,67,.06);
+}
+.stat-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--stat-c,var(--ac));
+}
+.stat-val{font-size:24px;font-weight:600;color:var(--tx-strong);display:block;line-height:1.2}
+.stat-lbl{font-size:12px;color:var(--mu);margin-top:4px;display:block}
+.charts-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:20px;
+}
+.chart-card{
+  background:rgba(255,255,255,.96);border:1px solid var(--bd);border-radius:10px;padding:18px 20px;box-shadow:0 2px 6px rgba(60,64,67,.06);
+}
+.chart-title{font-size:15px;font-weight:500;color:var(--tx-strong);margin:0 0 2px}
+.chart-sub{font-size:12px;color:var(--mu);margin:0 0 12px}
+.svg-wrap{width:100%;overflow-x:auto;position:relative}
+.svg-wrap svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-direction:column;gap:9px;font-size:13px}
+.legend-row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
+
+/* Interactive Chart Tooltip */
+#chartTip{
+  position:fixed;pointer-events:none;background:rgba(32,33,36,.94);color:#fff;
+  padding:8px 12px;border-radius:6px;font-size:12px;line-height:1.4;
+  box-shadow:0 4px 12px rgba(0,0,0,.22);z-index:80;display:none;max-width:240px;
+}
+
+/* Tags / Chips */
+.tag{
+  display:inline-flex;align-items:center;font-size:12px;font-weight:500;
+  padding:3px 10px;border-radius:999px;background:var(--ac-soft);color:var(--ac);white-space:nowrap;
+}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.wn{background:var(--wn-soft);color:var(--wn)}
+.tag.err{background:var(--err-soft);color:var(--err)}
+.tag.mu{background:var(--bg-tint);color:var(--mu)}
+
+/* Tables */
+table{border-collapse:collapse;width:100%}
+th{
+  text-align:left;padding:11px 12px;border-bottom:2px solid var(--bd);
+  font-size:11.5px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.35px;
+  background:var(--bg-soft);
+}
+td{
+  text-align:left;padding:11px 12px;border-bottom:1px solid var(--bd-light);
+  font-size:13.5px;vertical-align:middle;
+}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#fafbfc}
+
+/* People section */
+.people-head{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  border-bottom:1px solid var(--ac);padding-bottom:10px;margin:22px 0 8px;
+  color:var(--ac);
+}
+.people-head h2{color:var(--ac);margin:0;font-size:22px;font-weight:400}
+.person-row{
+  display:flex;align-items:center;gap:14px;padding:12px 8px;border-bottom:1px solid var(--bd-light);
+}
+.person-row:last-child{border-bottom:0}
+
+/* Role Tabs on Login */
+.role-tabs{
+  display:flex;gap:6px;background:var(--bg-tint);padding:4px;border-radius:8px;margin-bottom:14px;
+}
+.role-tabs button{
+  flex:1;border:0;background:transparent;color:var(--mu);padding:9px 12px;border-radius:6px;
+  cursor:pointer;font:500 14px/1 inherit;transition:all .15s;
+}
+.role-tabs button.on{background:#fff;color:var(--ac);font-weight:600;box-shadow:var(--shadow-sm)}
+
+.code-box{
+  font:700 22px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:2.5px;color:var(--ac);margin:6px 0;
+}
+
+/* Modal & Toast */
+#modal{
+  position:fixed;inset:0;background:rgba(32,33,36,.5);
+  display:none;align-items:center;justify-content:center;padding:16px;z-index:50;
+}
+#modal .card{width:100%;max-width:460px;box-shadow:var(--shadow-lg);border:0}
+#toast{
+  position:fixed;left:24px;bottom:24px;background:#323232;color:#fff;
+  padding:12px 20px;border-radius:6px;font-size:14px;display:none;z-index:60;
+  box-shadow:0 4px 12px rgba(0,0,0,.25);
+}
+
+/* Mobile Responsive */
+.drawer-backdrop{
+  display:none;position:fixed;inset:64px 0 0 0;background:rgba(0,0,0,.35);z-index:28;
+}
+@media(max-width:860px){
+  .stream-layout{grid-template-columns:1fr}
+  aside.sidebar{
+    position:fixed;top:64px;bottom:0;left:0;z-index:29;box-shadow:var(--shadow);
+  }
+  aside.sidebar.collapsed{margin-left:calc(-1 * var(--sidebar-w))}
+  .drawer-backdrop.show{display:block}
+  main#app{padding:16px 14px 68px}
+  .brand-crumb .cname{max-width:130px}
+}
+
+/* Stylish Logout Button */
+button.btn-logout{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 15px 7px 12px;
+  border-radius:999px;
+  border:1px solid #f6c2be;
+  background:linear-gradient(135deg,#fff5f5 0%,#fde8e8 100%);
+  color:#c5221f;
+  font:500 13px/1 inherit;
+  cursor:pointer;
+  transition:all .18s ease;
+  box-shadow:0 1px 2px rgba(197,34,31,.08);
+}
+button.btn-logout svg{
+  width:16px;height:16px;flex-shrink:0;transition:transform .18s ease;
+}
+button.btn-logout:hover{
+  background:linear-gradient(135deg,#d93025 0%,#b31412 100%);
+  border-color:#b31412;
+  color:#ffffff;
+  box-shadow:0 3px 10px rgba(217,48,37,.28);
+  transform:translateY(-1px);
+}
+button.btn-logout:hover svg{
+  transform:translateX(2px);
+}
+button.btn-logout:active{
+  transform:translateY(0);
+}
+
+/* Login Card Polish */
+.login-shell{
+  max-width:468px;margin:28px auto;position:relative;
+}
+.login-card{
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(218,220,224,.9);
+  border-radius:16px;
+  padding:30px 28px 26px;
+  box-shadow:0 14px 36px rgba(26,115,232,.10), 0 3px 10px rgba(60,64,67,.07);
+  position:relative;
+  overflow:hidden;
+}
+.login-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,#1a73e8 0%,#188038 45%,#fbbc04 75%,#ea4335 100%);
+}
+.err-banner{
+  max-width:720px;margin:28px auto;background:var(--err-soft);border:1px solid #f5c2c0;
+  color:var(--err);border-radius:8px;padding:18px 20px;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" onclick="toggleSide()" title="Menu utama" style="display:none">☰</button>
+  <div class="brand" onclick="go('home')">
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="2" y="2" width="28" height="28" rx="7" fill="#188038"/>
+      <path d="M16 8.5L6.5 13.2L16 18L25.5 13.2L16 8.5Z" fill="#ffffff"/>
+      <path d="M10 15.8V20.5C10 22.1 12.7 23.4 16 23.4C19.3 23.4 22 22.1 22 20.5V15.8L16 18.8L10 15.8Z" fill="#cdebd6"/>
+      <rect x="23.5" y="13.5" width="2" height="6.8" rx="1" fill="#fbbc04"/>
+    </svg>
+    <span class="brand-txt">Classroom</span>
+    <span id="crumb" class="brand-crumb"></span>
+  </div>
+  <span class="sp"></span>
+  <button class="icon-btn" id="quickAdd" onclick="quickAction()" title="Buat atau gabung kelas" style="display:none;font-size:24px">+</button>
+  <div id="me"></div>
+  <button class="btn-logout" id="out" onclick="logout()" style="display:none" title="Keluar dari akun">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+      <polyline points="16 17 21 12 16 7"/>
+      <line x1="21" y1="12" x2="9" y2="12"/>
+    </svg>
+    <span>Keluar</span>
+  </button>
+</header>
+
+<div id="subtabs"></div>
+
+<div class="shell">
+  <aside class="sidebar collapsed" id="sidebar"></aside>
+  <div class="drawer-backdrop" id="backdrop" onclick="toggleSide(true)"></div>
+  <main id="app"></main>
+</div>
+
+<div id="modal" onclick="if(event.target===this)closeM()"><div class="card" id="mbox"></div></div>
+<div id="toast"></div>
+<div id="chartTip"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const D={"pengguna":[{"id_pengguna":1,"nama":"Budi Santoso","email":"budi.santoso@smaneg1.sch.id","peran":"guru"},{"id_pengguna":2,"nama":"Siti Rahmawati","email":"siti.rahmawati@smaneg1.sch.id","peran":"guru"},{"id_pengguna":3,"nama":"Agus Wijaya","email":"agus.wijaya@smaneg1.sch.id","peran":"guru"},{"id_pengguna":4,"nama":"Andi Pratama","email":"andi.pratama@student.smaneg1.sch.id","peran":"pelajar"},{"id_pengguna":5,"nama":"Bunga Lestari","email":"bunga.lestari@student.smaneg1.sch.id","peran":"pelajar"},{"id_pengguna":6,"nama":"Citra Dewi","email":"citra.dewi@student.smaneg1.sch.id","peran":"pelajar"},{"id_pengguna":7,"nama":"Dimas Saputra","email":"dimas.saputra@student.smaneg1.sch.id","peran":"pelajar"},{"id_pengguna":8,"nama":"Eka Putri","email":"eka.putri@student.smaneg1.sch.id","peran":"pelajar"},{"id_pengguna":9,"nama":"Fajar Nugroho","email":"fajar.nugroho@student.smaneg1.sch.id","peran":"pelajar"},{"id_pengguna":10,"nama":"Gita Maharani","email":"gita.maharani@student.smaneg1.sch.id","peran":"pelajar"},{"id_pengguna":11,"nama":"Hendra Kurniawan","email":"hendra.kurniawan@student.smaneg1.sch.id","peran":"pelajar"},{"id_pengguna":12,"nama":"Intan Permata","email":"intan.permata@student.smaneg1.sch.id","peran":"pelajar"},{"id_pengguna":13,"nama":"Joko Susilo","email":"joko.susilo@student.smaneg1.sch.id","peran":"pelajar"},{"id_pengguna":14,"nama":"Kirana Azzahra","email":"kirana.azzahra@student.smaneg1.sch.id","peran":"pelajar"},{"id_pengguna":15,"nama":"Lutfi Hakim","email":"lutfi.hakim@student.smaneg1.sch.id","peran":"pelajar"},{"id_pengguna":16,"nama":"Ahmad Pratama","email":"ahmad.pratama@smaneg1.sch.id","peran":"wali"},{"id_pengguna":17,"nama":"Sri Lestari","email":"sri.lestari@smaneg1.sch.id","peran":"wali"},{"id_pengguna":18,"nama":"Dewi Saputra","email":"dewi.saputra@smaneg1.sch.id","peran":"wali"},{"id_pengguna":19,"nama":"Rudi Nugroho","email":"rudi.nugroho@smaneg1.sch.id","peran":"wali"},{"id_pengguna":20,"nama":"Maya Permata","email":"maya.permata@smaneg1.sch.id","peran":"wali"},{"id_pengguna":21,"nama":"Hasan Hakim","email":"hasan.hakim@smaneg1.sch.id","peran":"wali"}],"guru":[{"id_guru":1,"id_pengguna":1},{"id_guru":2,"id_pengguna":2},{"id_guru":3,"id_pengguna":3}],"pelajar":[{"id_pelajar":1,"id_pengguna":4},{"id_pelajar":2,"id_pengguna":5},{"id_pelajar":3,"id_pengguna":6},{"id_pelajar":4,"id_pengguna":7},{"id_pelajar":5,"id_pengguna":8},{"id_pelajar":6,"id_pengguna":9},{"id_pelajar":7,"id_pengguna":10},{"id_pelajar":8,"id_pengguna":11},{"id_pelajar":9,"id_pengguna":12},{"id_pelajar":10,"id_pengguna":13},{"id_pelajar":11,"id_pengguna":14},{"id_pelajar":12,"id_pengguna":15}],"wali_pelajar":[{"id_wali_pelajar":1,"id_pengguna":16,"no_telepon":"081234560001"},{"id_wali_pelajar":2,"id_pengguna":17,"no_telepon":"081234560002"},{"id_wali_pelajar":3,"id_pengguna":18,"no_telepon":"081234560003"},{"id_wali_pelajar":4,"id_pengguna":19,"no_telepon":"081234560004"},{"id_wali_pelajar":5,"id_pengguna":20,"no_telepon":"081234560005"},{"id_wali_pelajar":6,"id_pengguna":21,"no_telepon":"081234560006"}],"hubungan_wali_pelajar":[{"id_wali_pelajar":1,"id_pelajar":1},{"id_wali_pelajar":2,"id_pelajar":2},{"id_wali_pelajar":2,"id_pelajar":3},{"id_wali_pelajar":3,"id_pelajar":4},{"id_wali_pelajar":4,"id_pelajar":6},{"id_wali_pelajar":5,"id_pelajar":9},{"id_wali_pelajar":6,"id_pelajar":12},{"id_wali_pelajar":1,"id_pelajar":5},{"id_wali_pelajar":3,"id_pelajar":7},{"id_wali_pelajar":4,"id_pelajar":8},{"id_wali_pelajar":5,"id_pelajar":10},{"id_wali_pelajar":6,"id_pelajar":11}],"kelas":[{"id_kelas":1,"id_guru":1,"nama_kelas":"X-A Matematika","mata_pelajaran":"Matematika","kode_kelas":"MTK10A1","deskripsi":"Kelas Matematika wajib semester ganjil"},{"id_kelas":2,"id_guru":2,"nama_kelas":"X-A Bahasa Indonesia","mata_pelajaran":"Bahasa Indonesia","kode_kelas":"BIN10A2","deskripsi":"Kelas Bahasa Indonesia semester ganjil"},{"id_kelas":3,"id_guru":3,"nama_kelas":"X-B Informatika","mata_pelajaran":"Informatika","kode_kelas":"INF10B3","deskripsi":"Dasar pemrograman dan basis data"},{"id_kelas":4,"id_guru":1,"nama_kelas":"X-B Fisika","mata_pelajaran":"Fisika","kode_kelas":"FIS10B4","deskripsi":"Kelas Fisika dasar semester ganjil"}],"keanggotaan_kelas":[{"id_kelas":1,"id_pelajar":1,"tanggal_bergabung":"2026-08-04","status":"aktif"},{"id_kelas":1,"id_pelajar":2,"tanggal_bergabung":"2026-08-05","status":"aktif"},{"id_kelas":1,"id_pelajar":3,"tanggal_bergabung":"2026-08-06","status":"aktif"},{"id_kelas":1,"id_pelajar":4,"tanggal_bergabung":"2026-08-07","status":"aktif"},{"id_kelas":1,"id_pelajar":5,"tanggal_bergabung":"2026-08-03","status":"aktif"},{"id_kelas":1,"id_pelajar":6,"tanggal_bergabung":"2026-08-04","status":"aktif"},{"id_kelas":2,"id_pelajar":1,"tanggal_bergabung":"2026-08-05","status":"aktif"},{"id_kelas":2,"id_pelajar":2,"tanggal_bergabung":"2026-08-06","status":"aktif"},{"id_kelas":2,"id_pelajar":3,"tanggal_bergabung":"2026-08-07","status":"aktif"},{"id_kelas":2,"id_pelajar":4,"tanggal_bergabung":"2026-08-03","status":"aktif"},{"id_kelas":2,"id_pelajar":5,"tanggal_bergabung":"2026-08-04","status":"aktif"},{"id_kelas":2,"id_pelajar":6,"tanggal_bergabung":"2026-08-05","status":"aktif"},{"id_kelas":3,"id_pelajar":5,"tanggal_bergabung":"2026-08-06","status":"aktif"},{"id_kelas":3,"id_pelajar":6,"tanggal_bergabung":"2026-08-07","status":"keluar"},{"id_kelas":3,"id_pelajar":7,"tanggal_bergabung":"2026-08-03","status":"aktif"},{"id_kelas":3,"id_pelajar":8,"tanggal_bergabung":"2026-08-04","status":"aktif"},{"id_kelas":3,"id_pelajar":9,"tanggal_bergabung":"2026-08-05","status":"aktif"},{"id_kelas":3,"id_pelajar":10,"tanggal_bergabung":"2026-08-06","status":"aktif"},{"id_kelas":3,"id_pelajar":11,"tanggal_bergabung":"2026-08-07","status":"aktif"},{"id_kelas":3,"id_pelajar":12,"tanggal_bergabung":"2026-08-03","status":"aktif"},{"id_kelas":4,"id_pelajar":7,"tanggal_bergabung":"2026-08-07","status":"aktif"},{"id_kelas":4,"id_pelajar":8,"tanggal_bergabung":"2026-08-03","status":"aktif"},{"id_kelas":4,"id_pelajar":9,"tanggal_bergabung":"2026-08-04","status":"aktif"},{"id_kelas":4,"id_pelajar":10,"tanggal_bergabung":"2026-08-05","status":"aktif"},{"id_kelas":4,"id_pelajar":11,"tanggal_bergabung":"2026-08-06","status":"aktif"},{"id_kelas":4,"id_pelajar":12,"tanggal_bergabung":"2026-08-07","status":"aktif"}],"materi":[{"id_materi":1,"id_kelas":1,"judul":"Himpunan","deskripsi":"Pengenalan himpunan dan operasinya","berkas":"himpunan.pdf","tanggal_unggah":"2026-08-03 08:00:00"},{"id_materi":2,"id_kelas":1,"judul":"Fungsi Linear","deskripsi":"Konsep fungsi linear dan grafiknya","berkas":"fungsi_linear.pdf","tanggal_unggah":"2026-09-07 08:00:00"},{"id_materi":3,"id_kelas":2,"judul":"Teks Eksposisi","deskripsi":"Struktur dan ciri teks eksposisi","berkas":"teks_eksposisi.pptx","tanggal_unggah":"2026-08-05 09:00:00"},{"id_materi":4,"id_kelas":2,"judul":"Teks Argumentasi","deskripsi":"Menyusun argumen yang logis","berkas":"teks_argumentasi.pdf","tanggal_unggah":"2026-09-14 09:00:00"},{"id_materi":5,"id_kelas":3,"judul":"Pengantar Basis Data","deskripsi":"Konsep tabel, relasi, dan SQL dasar","berkas":"pengantar_basisdata.pdf","tanggal_unggah":"2026-08-10 10:00:00"},{"id_materi":6,"id_kelas":3,"judul":"Query SQL Dasar","deskripsi":"SELECT, WHERE, dan JOIN","berkas":"query_sql.pptx","tanggal_unggah":"2026-09-21 10:00:00"},{"id_materi":7,"id_kelas":4,"judul":"Gerak Lurus","deskripsi":"GLB dan GLBB","berkas":"gerak_lurus.pdf","tanggal_unggah":"2026-08-12 10:30:00"},{"id_materi":8,"id_kelas":4,"judul":"Hukum Newton","deskripsi":"Tiga hukum Newton","berkas":"hukum_newton.pdf","tanggal_unggah":"2026-10-05 10:30:00"}],"tugas":[{"id_tugas":1,"id_kelas":1,"judul":"Latihan Himpunan","instruksi":"Kerjakan soal 1-10 pada lembar kerja himpunan.","tenggat":"2026-08-10 23:59:00","nilai_maksimal":100},{"id_tugas":2,"id_kelas":1,"judul":"Latihan Fungsi Linear","instruksi":"Gambarkan grafik 5 fungsi linear.","tenggat":"2026-09-14 23:59:00","nilai_maksimal":100},{"id_tugas":3,"id_kelas":1,"judul":"Ulangan Harian Online","instruksi":"Kerjakan soal ulangan dan unggah jawaban.","tenggat":"2026-10-12 23:59:00","nilai_maksimal":100},{"id_tugas":4,"id_kelas":2,"judul":"Menulis Teks Eksposisi","instruksi":"Tulis teks eksposisi 300 kata bertema pendidikan.","tenggat":"2026-08-17 23:59:00","nilai_maksimal":100},{"id_tugas":5,"id_kelas":2,"judul":"Menulis Teks Argumentasi","instruksi":"Tulis teks argumentasi 400 kata tentang media sosial.","tenggat":"2026-09-21 23:59:00","nilai_maksimal":100},{"id_tugas":6,"id_kelas":3,"judul":"Rancang Tabel Sederhana","instruksi":"Buat rancangan 3 tabel beserta tipe datanya.","tenggat":"2026-08-24 23:59:00","nilai_maksimal":100},{"id_tugas":7,"id_kelas":3,"judul":"Latihan Query SELECT","instruksi":"Selesaikan 10 soal query SELECT.","tenggat":"2026-10-05 23:59:00","nilai_maksimal":100},{"id_tugas":8,"id_kelas":4,"judul":"Soal Gerak Lurus","instruksi":"Selesaikan soal GLB dan GLBB.","tenggat":"2026-08-31 23:59:00","nilai_maksimal":100},{"id_tugas":9,"id_kelas":4,"judul":"Laporan Praktikum Newton","instruksi":"Susun laporan praktikum hukum Newton.","tenggat":"2026-10-19 23:59:00","nilai_maksimal":100}],"pengumpulan":[{"id_pengumpulan":1,"id_tugas":1,"id_pelajar":1,"berkas":"tugas1_pelajar1.pdf","waktu_kumpul":"2026-08-06 15:04:00","status":"Submitted"},{"id_pengumpulan":2,"id_tugas":1,"id_pelajar":2,"berkas":"tugas1_pelajar2.pdf","waktu_kumpul":"2026-08-07 23:05:00","status":"Submitted"},{"id_pengumpulan":3,"id_tugas":1,"id_pelajar":3,"berkas":"tugas1_pelajar3.pdf","waktu_kumpul":"2026-08-10 06:28:00","status":"Submitted"},{"id_pengumpulan":4,"id_tugas":1,"id_pelajar":4,"berkas":"tugas1_pelajar4.pdf","waktu_kumpul":"2026-08-10 10:06:00","status":"Submitted"},{"id_pengumpulan":5,"id_tugas":1,"id_pelajar":5,"berkas":"tugas1_pelajar5.pdf","waktu_kumpul":"2026-08-07 14:51:00","status":"Submitted"},{"id_pengumpulan":6,"id_tugas":1,"id_pelajar":6,"berkas":"tugas1_pelajar6.pdf","waktu_kumpul":"2026-08-06 10:09:00","status":"Submitted"},{"id_pengumpulan":7,"id_tugas":2,"id_pelajar":1,"berkas":"tugas2_pelajar1.pdf","waktu_kumpul":"2026-09-11 19:28:00","status":"Submitted"},{"id_pengumpulan":8,"id_tugas":2,"id_pelajar":2,"berkas":"tugas2_pelajar2.pdf","waktu_kumpul":"2026-09-11 10:39:00","status":"Submitted"},{"id_pengumpulan":9,"id_tugas":2,"id_pelajar":3,"berkas":"tugas2_pelajar3.pdf","waktu_kumpul":"2026-09-13 06:59:00","status":"Submitted"},{"id_pengumpulan":10,"id_tugas":2,"id_pelajar":4,"berkas":"tugas2_pelajar4.pdf","waktu_kumpul":"2026-09-10 20:36:00","status":"Submitted"},{"id_pengumpulan":11,"id_tugas":2,"id_pelajar":5,"berkas":"tugas2_pelajar5.pdf","waktu_kumpul":"2026-09-11 21:49:00","status":"Submitted"},{"id_pengumpulan":12,"id_tugas":2,"id_pelajar":6,"berkas":"tugas2_pelajar6.pdf","waktu_kumpul":"2026-09-10 01:34:00","status":"Submitted"},{"id_pengumpulan":13,"id_tugas":3,"id_pelajar":1,"berkas":"tugas3_pelajar1.pdf","waktu_kumpul":"2026-10-12 19:58:00","status":"Submitted"},{"id_pengumpulan":14,"id_tugas":3,"id_pelajar":2,"berkas":"tugas3_pelajar2.pdf","waktu_kumpul":"2026-10-09 18:31:00","status":"Submitted"},{"id_pengumpulan":15,"id_tugas":3,"id_pelajar":4,"berkas":"tugas3_pelajar4.pdf","waktu_kumpul":"2026-10-08 19:55:00","status":"Submitted"},{"id_pengumpulan":16,"id_tugas":3,"id_pelajar":5,"berkas":"tugas3_pelajar5.pdf","waktu_kumpul":"2026-10-10 02:32:00","status":"Submitted"},{"id_pengumpulan":17,"id_tugas":3,"id_pelajar":6,"berkas":"tugas3_pelajar6.pdf","waktu_kumpul":"2026-10-12 11:15:00","status":"Submitted"},{"id_pengumpulan":18,"id_tugas":4,"id_pelajar":2,"berkas":"tugas4_pelajar2.pdf","waktu_kumpul":"2026-08-17 06:06:00","status":"Submitted"},{"id_pengumpulan":19,"id_tugas":4,"id_pelajar":3,"berkas":"tugas4_pelajar3.pdf","waktu_kumpul":"2026-08-16 22:07:00","status":"Submitted"},{"id_pengumpulan":20,"id_tugas":4,"id_pelajar":4,"berkas":"tugas4_pelajar4.pdf","waktu_kumpul":"2026-08-17 11:35:00","status":"Submitted"},{"id_pengumpulan":21,"id_tugas":4,"id_pelajar":5,"berkas":"tugas4_pelajar5.pdf","waktu_kumpul":"2026-08-18 09:59:00","status":"Submitted"},{"id_pengumpulan":22,"id_tugas":4,"id_pelajar":6,"berkas":"tugas4_pelajar6.pdf","waktu_kumpul":"2026-08-15 11:34:00","status":"Submitted"},{"id_pengumpulan":23,"id_tugas":5,"id_pelajar":2,"berkas":"tugas5_pelajar2.pdf","waktu_kumpul":"2026-09-20 18:22:00","status":"Submitted"},{"id_pengumpulan":24,"id_tugas":5,"id_pelajar":3,"berkas":"tugas5_pelajar3.pdf","waktu_kumpul":"2026-09-22 22:59:00","status":"Submitted"},{"id_pengumpulan":25,"id_tugas":5,"id_pelajar":4,"berkas":"tugas5_pelajar4.pdf","waktu_kumpul":"2026-09-18 16:49:00","status":"Submitted"},{"id_pengumpulan":26,"id_tugas":5,"id_pelajar":5,"berkas":"tugas5_pelajar5.pdf","waktu_kumpul":"2026-09-20 22:16:00","status":"Submitted"},{"id_pengumpulan":27,"id_tugas":6,"id_pelajar":5,"berkas":"tugas6_pelajar5.pdf","waktu_kumpul":"2026-08-24 04:20:00","status":"Submitted"},{"id_pengumpulan":28,"id_tugas":6,"id_pelajar":8,"berkas":"tugas6_pelajar8.pdf","waktu_kumpul":"2026-08-23 18:35:00","status":"Submitted"},{"id_pengumpulan":29,"id_tugas":6,"id_pelajar":11,"berkas":"tugas6_pelajar11.pdf","waktu_kumpul":"2026-08-21 11:11:00","status":"Submitted"},{"id_pengumpulan":30,"id_tugas":6,"id_pelajar":12,"berkas":"tugas6_pelajar12.pdf","waktu_kumpul":"2026-08-21 21:06:00","status":"Submitted"},{"id_pengumpulan":31,"id_tugas":7,"id_pelajar":5,"berkas":"tugas7_pelajar5.pdf","waktu_kumpul":"2026-10-03 01:25:00","status":"Submitted"},{"id_pengumpulan":32,"id_tugas":7,"id_pelajar":7,"berkas":"tugas7_pelajar7.pdf","waktu_kumpul":"2026-10-01 20:28:00","status":"Submitted"},{"id_pengumpulan":33,"id_tugas":7,"id_pelajar":8,"berkas":"tugas7_pelajar8.pdf","waktu_kumpul":"2026-10-06 20:59:00","status":"Submitted"},{"id_pengumpulan":34,"id_tugas":7,"id_pelajar":9,"berkas":"tugas7_pelajar9.pdf","waktu_kumpul":"2026-10-07 07:59:00","status":"Submitted"},{"id_pengumpulan":35,"id_tugas":7,"id_pelajar":10,"berkas":"tugas7_pelajar10.pdf","waktu_kumpul":"2026-10-05 08:40:00","status":"Submitted"},{"id_pengumpulan":36,"id_tugas":7,"id_pelajar":11,"berkas":"tugas7_pelajar11.pdf","waktu_kumpul":"2026-10-06 23:59:00","status":"Submitted"},{"id_pengumpulan":37,"id_tugas":7,"id_pelajar":12,"berkas":"tugas7_pelajar12.pdf","waktu_kumpul":"2026-10-02 14:18:00","status":"Submitted"},{"id_pengumpulan":38,"id_tugas":8,"id_pelajar":8,"berkas":"tugas8_pelajar8.pdf","waktu_kumpul":"2026-08-31 22:53:00","status":"Submitted"},{"id_pengumpulan":39,"id_tugas":8,"id_pelajar":9,"berkas":"tugas8_pelajar9.pdf","waktu_kumpul":"2026-09-01 19:59:00","status":"Submitted"},{"id_pengumpulan":40,"id_tugas":8,"id_pelajar":10,"berkas":"tugas8_pelajar10.pdf","waktu_kumpul":"2026-08-31 14:32:00","status":"Submitted"},{"id_pengumpulan":41,"id_tugas":8,"id_pelajar":11,"berkas":"tugas8_pelajar11.pdf","waktu_kumpul":"2026-09-02 11:59:00","status":"Submitted"},{"id_pengumpulan":42,"id_tugas":8,"id_pelajar":12,"berkas":"tugas8_pelajar12.pdf","waktu_kumpul":"2026-08-31 15:30:00","status":"Submitted"},{"id_pengumpulan":43,"id_tugas":9,"id_pelajar":8,"berkas":"tugas9_pelajar8.pdf","waktu_kumpul":"2026-10-19 06:08:00","status":"Submitted"},{"id_pengumpulan":44,"id_tugas":9,"id_pelajar":9,"berkas":"tugas9_pelajar9.pdf","waktu_kumpul":"2026-10-19 14:08:00","status":"Submitted"},{"id_pengumpulan":45,"id_tugas":9,"id_pelajar":10,"berkas":"tugas9_pelajar10.pdf","waktu_kumpul":"2026-10-17 20:53:00","status":"Submitted"},{"id_pengumpulan":46,"id_tugas":9,"id_pelajar":12,"berkas":"tugas9_pelajar12.pdf","waktu_kumpul":"2026-10-16 17:45:00","status":"Submitted"},{"id_pengumpulan":47,"id_tugas":9,"id_pelajar":7,"berkas":null,"waktu_kumpul":null,"status":"Assigned"}],"penilaian":[{"id_penilaian":1,"id_pengumpulan":1,"id_guru":1,"nilai":78.0,"umpan_balik":"Perlu menambah contoh pada penjelasan","tanggal_penilaian":"2026-08-08 16:04:00"},{"id_penilaian":2,"id_pengumpulan":2,"id_guru":1,"nilai":98.0,"umpan_balik":"Jawaban lengkap dan rapi","tanggal_penilaian":"2026-08-08 23:05:00"},{"id_penilaian":3,"id_pengumpulan":3,"id_guru":1,"nilai":82.0,"umpan_balik":"Cukup baik, perbaiki langkah pengerjaan","tanggal_penilaian":"2026-08-13 08:28:00"},{"id_penilaian":4,"id_pengumpulan":4,"id_guru":1,"nilai":71.0,"umpan_balik":"Perlu menambah contoh pada penjelasan","tanggal_penilaian":"2026-08-11 14:06:00"},{"id_penilaian":5,"id_pengumpulan":5,"id_guru":1,"nilai":88.0,"umpan_balik":"Jawaban lengkap dan rapi","tanggal_penilaian":"2026-08-09 17:51:00"},{"id_penilaian":6,"id_pengumpulan":6,"id_guru":1,"nilai":63.0,"umpan_balik":"Perlu perbaikan menyeluruh","tanggal_penilaian":"2026-08-07 12:09:00"},{"id_penilaian":7,"id_pengumpulan":7,"id_guru":1,"nilai":66.0,"umpan_balik":"Banyak jawaban belum sesuai, silakan pelajari ulang materi","tanggal_penilaian":"2026-09-13 21:28:00"},{"id_penilaian":8,"id_pengumpulan":8,"id_guru":1,"nilai":86.0,"umpan_balik":"Jawaban lengkap dan rapi","tanggal_penilaian":"2026-09-14 13:39:00"},{"id_penilaian":9,"id_pengumpulan":9,"id_guru":1,"nilai":90.0,"umpan_balik":"Pemahaman konsep sudah baik","tanggal_penilaian":"2026-09-17 10:59:00"},{"id_penilaian":10,"id_pengumpulan":10,"id_guru":1,"nilai":81.0,"umpan_balik":"Perlu menambah contoh pada penjelasan","tanggal_penilaian":"2026-09-13 02:36:00"},{"id_penilaian":11,"id_pengumpulan":11,"id_guru":1,"nilai":80.0,"umpan_balik":"Beberapa jawaban belum tepat","tanggal_penilaian":"2026-09-16 01:49:00"},{"id_penilaian":12,"id_pengumpulan":12,"id_guru":1,"nilai":63.0,"umpan_balik":"Perlu perbaikan menyeluruh","tanggal_penilaian":"2026-09-13 01:34:00"},{"id_penilaian":13,"id_pengumpulan":13,"id_guru":1,"nilai":73.0,"umpan_balik":"Beberapa jawaban belum tepat","tanggal_penilaian":"2026-10-14 00:58:00"},{"id_penilaian":14,"id_pengumpulan":14,"id_guru":1,"nilai":97.0,"umpan_balik":"Jawaban lengkap dan rapi","tanggal_penilaian":"2026-10-13 22:31:00"},{"id_penilaian":15,"id_pengumpulan":15,"id_guru":1,"nilai":69.0,"umpan_balik":"Banyak jawaban belum sesuai, silakan pelajari ulang materi","tanggal_penilaian":"2026-10-11 19:55:00"},{"id_penilaian":16,"id_pengumpulan":16,"id_guru":1,"nilai":76.0,"umpan_balik":"Perlu menambah contoh pada penjelasan","tanggal_penilaian":"2026-10-13 05:32:00"},{"id_penilaian":17,"id_pengumpulan":17,"id_guru":1,"nilai":77.0,"umpan_balik":"Beberapa jawaban belum tepat","tanggal_penilaian":"2026-10-13 16:15:00"},{"id_penilaian":18,"id_pengumpulan":18,"id_guru":2,"nilai":100.0,"umpan_balik":"Jawaban lengkap dan rapi","tanggal_penilaian":"2026-08-19 07:06:00"},{"id_penilaian":19,"id_pengumpulan":19,"id_guru":2,"nilai":91.0,"umpan_balik":"Jawaban lengkap dan rapi","tanggal_penilaian":"2026-08-18 02:07:00"},{"id_penilaian":20,"id_pengumpulan":20,"id_guru":2,"nilai":63.0,"umpan_balik":"Perlu perbaikan menyeluruh","tanggal_penilaian":"2026-08-19 17:35:00"},{"id_penilaian":21,"id_pengumpulan":21,"id_guru":2,"nilai":70.0,"umpan_balik":"Beberapa jawaban belum tepat","tanggal_penilaian":"2026-08-22 13:59:00"},{"id_penilaian":22,"id_pengumpulan":22,"id_guru":2,"nilai":72.0,"umpan_balik":"Beberapa jawaban belum tepat","tanggal_penilaian":"2026-08-17 12:34:00"},{"id_penilaian":23,"id_pengumpulan":23,"id_guru":2,"nilai":89.0,"umpan_balik":"Jawaban lengkap dan rapi","tanggal_penilaian":"2026-09-22 21:22:00"},{"id_penilaian":24,"id_pengumpulan":24,"id_guru":2,"nilai":82.0,"umpan_balik":"Cukup baik, perbaiki langkah pengerjaan","tanggal_penilaian":"2026-09-26 02:59:00"},{"id_penilaian":25,"id_pengumpulan":25,"id_guru":2,"nilai":73.0,"umpan_balik":"Perlu menambah contoh pada penjelasan","tanggal_penilaian":"2026-09-20 20:49:00"},{"id_penilaian":26,"id_pengumpulan":27,"id_guru":3,"nilai":78.0,"umpan_balik":"Cukup baik, perbaiki langkah pengerjaan","tanggal_penilaian":"2026-08-26 04:20:00"},{"id_penilaian":27,"id_pengumpulan":28,"id_guru":3,"nilai":77.0,"umpan_balik":"Beberapa jawaban belum tepat","tanggal_penilaian":"2026-08-26 00:35:00"},{"id_penilaian":28,"id_pengumpulan":29,"id_guru":3,"nilai":75.0,"umpan_balik":"Beberapa jawaban belum tepat","tanggal_penilaian":"2026-08-24 13:11:00"},{"id_penilaian":29,"id_pengumpulan":30,"id_guru":3,"nilai":83.0,"umpan_balik":"Cukup baik, perbaiki langkah pengerjaan","tanggal_penilaian":"2026-08-25 00:06:00"},{"id_penilaian":30,"id_pengumpulan":31,"id_guru":3,"nilai":86.0,"umpan_balik":"Pemahaman konsep sudah baik","tanggal_penilaian":"2026-10-05 07:25:00"},{"id_penilaian":31,"id_pengumpulan":32,"id_guru":3,"nilai":90.0,"umpan_balik":"Pertahankan, analisis sudah tepat","tanggal_penilaian":"2026-10-04 02:28:00"},{"id_penilaian":32,"id_pengumpulan":33,"id_guru":3,"nilai":57.0,"umpan_balik":"Banyak jawaban belum sesuai, silakan pelajari ulang materi","tanggal_penilaian":"2026-10-10 00:59:00"},{"id_penilaian":33,"id_pengumpulan":34,"id_guru":3,"nilai":86.0,"umpan_balik":"Pemahaman konsep sudah baik","tanggal_penilaian":"2026-10-11 07:59:00"},{"id_penilaian":34,"id_pengumpulan":35,"id_guru":3,"nilai":84.0,"umpan_balik":"Cukup baik, perbaiki langkah pengerjaan","tanggal_penilaian":"2026-10-09 14:40:00"},{"id_penilaian":35,"id_pengumpulan":36,"id_guru":3,"nilai":65.0,"umpan_balik":"Perlu perbaikan menyeluruh","tanggal_penilaian":"2026-10-10 05:59:00"},{"id_penilaian":36,"id_pengumpulan":37,"id_guru":3,"nilai":95.0,"umpan_balik":"Pemahaman konsep sudah baik","tanggal_penilaian":"2026-10-03 19:18:00"},{"id_penilaian":37,"id_pengumpulan":38,"id_guru":1,"nilai":73.0,"umpan_balik":"Beberapa jawaban belum tepat","tanggal_penilaian":"2026-09-02 23:53:00"},{"id_penilaian":38,"id_pengumpulan":39,"id_guru":1,"nilai":79.0,"umpan_balik":"Perlu menambah contoh pada penjelasan","tanggal_penilaian":"2026-09-03 21:59:00"},{"id_penilaian":39,"id_pengumpulan":40,"id_guru":1,"nilai":82.0,"umpan_balik":"Perlu menambah contoh pada penjelasan","tanggal_penilaian":"2026-09-01 17:32:00"},{"id_penilaian":40,"id_pengumpulan":41,"id_guru":1,"nilai":69.0,"umpan_balik":"Perlu perbaikan menyeluruh","tanggal_penilaian":"2026-09-05 13:59:00"},{"id_penilaian":41,"id_pengumpulan":42,"id_guru":1,"nilai":96.0,"umpan_balik":"Pertahankan, analisis sudah tepat","tanggal_penilaian":"2026-09-02 18:30:00"},{"id_penilaian":42,"id_pengumpulan":43,"id_guru":1,"nilai":69.0,"umpan_balik":"Banyak jawaban belum sesuai, silakan pelajari ulang materi","tanggal_penilaian":"2026-10-23 08:08:00"},{"id_penilaian":43,"id_pengumpulan":44,"id_guru":1,"nilai":78.0,"umpan_balik":"Beberapa jawaban belum tepat","tanggal_penilaian":"2026-10-20 15:08:00"},{"id_penilaian":44,"id_pengumpulan":46,"id_guru":1,"nilai":81.0,"umpan_balik":"Beberapa jawaban belum tepat","tanggal_penilaian":"2026-10-19 17:45:00"}],"diskusi":[{"id_diskusi":1,"id_kelas":1,"topik":"Diskusi: kesulitan memahami operasi himpunan","tanggal_dibuat":"2026-08-12 10:00:00"},{"id_diskusi":2,"id_kelas":2,"topik":"Diskusi: contoh teks eksposisi di sekitar kita","tanggal_dibuat":"2026-08-20 09:30:00"},{"id_diskusi":3,"id_kelas":3,"topik":"Diskusi: perbedaan primary key dan foreign key","tanggal_dibuat":"2026-09-02 13:00:00"},{"id_diskusi":4,"id_kelas":4,"topik":"Diskusi: perbedaan kecepatan dan percepatan","tanggal_dibuat":"2026-09-09 10:15:00"},{"id_diskusi":5,"id_kelas":1,"topik":"Diskusi: persiapan ulangan harian","tanggal_dibuat":"2026-10-06 19:00:00"},{"id_diskusi":6,"id_kelas":3,"topik":"Diskusi: kapan memakai JOIN dan subquery","tanggal_dibuat":"2026-10-08 14:00:00"}],"komentar":[{"id_komentar":1,"id_diskusi":1,"id_pengguna":4,"isi":"Saya masih bingung membedakan irisan dan gabungan, Pak.","waktu_kirim":"2026-08-12 10:20:00"},{"id_komentar":2,"id_diskusi":1,"id_pengguna":1,"isi":"Irisan hanya anggota yang sama, gabungan semua anggota dari kedua himpunan.","waktu_kirim":"2026-08-12 11:00:00"},{"id_komentar":3,"id_diskusi":1,"id_pengguna":5,"isi":"Terima kasih penjelasannya, sudah paham.","waktu_kirim":"2026-08-12 11:30:00"},{"id_komentar":4,"id_diskusi":2,"id_pengguna":6,"isi":"Contohnya artikel opini di koran atau kanal berita.","waktu_kirim":"2026-08-20 10:00:00"},{"id_komentar":5,"id_diskusi":2,"id_pengguna":2,"isi":"Bagus, coba cari ciri struktur tesis dan argumennya.","waktu_kirim":"2026-08-20 15:00:00"},{"id_komentar":6,"id_diskusi":3,"id_pengguna":9,"isi":"Primary key mengidentifikasi baris, foreign key merujuk tabel lain.","waktu_kirim":"2026-09-02 13:30:00"},{"id_komentar":7,"id_diskusi":3,"id_pengguna":3,"isi":"Benar, foreign key menjaga integritas referensial antartabel.","waktu_kirim":"2026-09-02 16:00:00"},{"id_komentar":8,"id_diskusi":3,"id_pengguna":12,"isi":"Apakah satu tabel boleh punya lebih dari satu foreign key?","waktu_kirim":"2026-09-03 08:00:00"},{"id_komentar":9,"id_diskusi":3,"id_pengguna":3,"isi":"Boleh, contohnya tabel pengumpulan punya FK ke tugas dan pelajar.","waktu_kirim":"2026-09-03 09:00:00"},{"id_komentar":10,"id_diskusi":4,"id_pengguna":10,"isi":"Kecepatan punya arah, percepatan adalah perubahan kecepatan.","waktu_kirim":"2026-09-09 11:00:00"},{"id_komentar":11,"id_diskusi":5,"id_pengguna":2,"isi":"Ulangan mencakup himpunan dan fungsi linear.","waktu_kirim":"2026-10-06 19:30:00"},{"id_komentar":12,"id_diskusi":5,"id_pengguna":4,"isi":"Baik, terima kasih informasinya.","waktu_kirim":"2026-10-06 20:00:00"},{"id_komentar":13,"id_diskusi":6,"id_pengguna":7,"isi":"JOIN untuk menggabungkan tabel, subquery untuk filter bertingkat.","waktu_kirim":"2026-10-08 14:30:00"},{"id_komentar":14,"id_diskusi":6,"id_pengguna":3,"isi":"Tepat. Keduanya sering bisa saling menggantikan.","waktu_kirim":"2026-10-08 15:30:00"}],"laporan_perkembangan":[{"id_laporan":1,"id_pelajar":1,"id_guru":1,"periode":"Agustus 2026","rekap_nilai":78.0,"rekap_aktivitas":"1 tugas dikumpulkan, 1 tepat waktu","tanggal_dibuat":"2026-08-31"},{"id_laporan":2,"id_pelajar":2,"id_guru":1,"periode":"Agustus 2026","rekap_nilai":99.0,"rekap_aktivitas":"2 tugas dikumpulkan, 2 tepat waktu","tanggal_dibuat":"2026-08-31"},{"id_laporan":3,"id_pelajar":3,"id_guru":1,"periode":"Agustus 2026","rekap_nilai":86.5,"rekap_aktivitas":"2 tugas dikumpulkan, 2 tepat waktu","tanggal_dibuat":"2026-08-31"},{"id_laporan":4,"id_pelajar":4,"id_guru":1,"periode":"Agustus 2026","rekap_nilai":67.0,"rekap_aktivitas":"2 tugas dikumpulkan, 2 tepat waktu","tanggal_dibuat":"2026-08-31"},{"id_laporan":5,"id_pelajar":5,"id_guru":1,"periode":"Agustus 2026","rekap_nilai":78.67,"rekap_aktivitas":"3 tugas dikumpulkan, 2 tepat waktu","tanggal_dibuat":"2026-08-31"},{"id_laporan":6,"id_pelajar":6,"id_guru":1,"periode":"Agustus 2026","rekap_nilai":67.5,"rekap_aktivitas":"2 tugas dikumpulkan, 2 tepat waktu","tanggal_dibuat":"2026-08-31"},{"id_laporan":7,"id_pelajar":8,"id_guru":1,"periode":"Agustus 2026","rekap_nilai":75.0,"rekap_aktivitas":"2 tugas dikumpulkan, 2 tepat waktu","tanggal_dibuat":"2026-08-31"},{"id_laporan":8,"id_pelajar":10,"id_guru":1,"periode":"Agustus 2026","rekap_nilai":82.0,"rekap_aktivitas":"1 tugas dikumpulkan, 1 tepat waktu","tanggal_dibuat":"2026-08-31"},{"id_laporan":9,"id_pelajar":11,"id_guru":1,"periode":"Agustus 2026","rekap_nilai":75.0,"rekap_aktivitas":"1 tugas dikumpulkan, 1 tepat waktu","tanggal_dibuat":"2026-08-31"},{"id_laporan":10,"id_pelajar":12,"id_guru":1,"periode":"Agustus 2026","rekap_nilai":89.5,"rekap_aktivitas":"2 tugas dikumpulkan, 2 tepat waktu","tanggal_dibuat":"2026-08-31"},{"id_laporan":101,"id_pelajar":1,"id_guru":1,"periode":"September 2026","rekap_nilai":66.0,"rekap_aktivitas":"1 tugas dikumpulkan, 1 tepat waktu","tanggal_dibuat":"2026-09-30"},{"id_laporan":102,"id_pelajar":2,"id_guru":1,"periode":"September 2026","rekap_nilai":87.5,"rekap_aktivitas":"2 tugas dikumpulkan, 2 tepat waktu","tanggal_dibuat":"2026-09-30"},{"id_laporan":103,"id_pelajar":3,"id_guru":1,"periode":"September 2026","rekap_nilai":86.0,"rekap_aktivitas":"2 tugas dikumpulkan, 1 tepat waktu","tanggal_dibuat":"2026-09-30"},{"id_laporan":104,"id_pelajar":4,"id_guru":1,"periode":"September 2026","rekap_nilai":77.0,"rekap_aktivitas":"2 tugas dikumpulkan, 2 tepat waktu","tanggal_dibuat":"2026-09-30"},{"id_laporan":105,"id_pelajar":5,"id_guru":1,"periode":"September 2026","rekap_nilai":80.0,"rekap_aktivitas":"2 tugas dikumpulkan, 2 tepat waktu","tanggal_dibuat":"2026-09-30"},{"id_laporan":106,"id_pelajar":6,"id_guru":1,"periode":"September 2026","rekap_nilai":63.0,"rekap_aktivitas":"1 tugas dikumpulkan, 1 tepat waktu","tanggal_dibuat":"2026-09-30"},{"id_laporan":107,"id_pelajar":9,"id_guru":1,"periode":"September 2026","rekap_nilai":79.0,"rekap_aktivitas":"1 tugas dikumpulkan, 0 tepat waktu","tanggal_dibuat":"2026-09-30"},{"id_laporan":108,"id_pelajar":11,"id_guru":1,"periode":"September 2026","rekap_nilai":69.0,"rekap_aktivitas":"1 tugas dikumpulkan, 0 tepat waktu","tanggal_dibuat":"2026-09-30"},{"id_laporan":201,"id_pelajar":1,"id_guru":1,"periode":"Oktober 2026","rekap_nilai":73.0,"rekap_aktivitas":"1 tugas dikumpulkan, 1 tepat waktu","tanggal_dibuat":"2026-10-31"},{"id_laporan":202,"id_pelajar":2,"id_guru":1,"periode":"Oktober 2026","rekap_nilai":97.0,"rekap_aktivitas":"1 tugas dikumpulkan, 1 tepat waktu","tanggal_dibuat":"2026-10-31"},{"id_laporan":203,"id_pelajar":4,"id_guru":1,"periode":"Oktober 2026","rekap_nilai":69.0,"rekap_aktivitas":"1 tugas dikumpulkan, 1 tepat waktu","tanggal_dibuat":"2026-10-31"},{"id_laporan":204,"id_pelajar":5,"id_guru":1,"periode":"Oktober 2026","rekap_nilai":81.0,"rekap_aktivitas":"2 tugas dikumpulkan, 2 tepat waktu","tanggal_dibuat":"2026-10-31"},{"id_laporan":205,"id_pelajar":6,"id_guru":1,"periode":"Oktober 2026","rekap_nilai":77.0,"rekap_aktivitas":"1 tugas dikumpulkan, 1 tepat waktu","tanggal_dibuat":"2026-10-31"},{"id_laporan":206,"id_pelajar":7,"id_guru":1,"periode":"Oktober 2026","rekap_nilai":90.0,"rekap_aktivitas":"1 tugas dikumpulkan, 1 tepat waktu","tanggal_dibuat":"2026-10-31"},{"id_laporan":207,"id_pelajar":8,"id_guru":1,"periode":"Oktober 2026","rekap_nilai":63.0,"rekap_aktivitas":"2 tugas dikumpulkan, 1 tepat waktu","tanggal_dibuat":"2026-10-31"},{"id_laporan":208,"id_pelajar":9,"id_guru":1,"periode":"Oktober 2026","rekap_nilai":82.0,"rekap_aktivitas":"2 tugas dikumpulkan, 1 tepat waktu","tanggal_dibuat":"2026-10-31"},{"id_laporan":209,"id_pelajar":10,"id_guru":1,"periode":"Oktober 2026","rekap_nilai":84.0,"rekap_aktivitas":"2 tugas dikumpulkan, 2 tepat waktu","tanggal_dibuat":"2026-10-31"},{"id_laporan":210,"id_pelajar":11,"id_guru":1,"periode":"Oktober 2026","rekap_nilai":65.0,"rekap_aktivitas":"1 tugas dikumpulkan, 0 tepat waktu","tanggal_dibuat":"2026-10-31"},{"id_laporan":211,"id_pelajar":12,"id_guru":1,"periode":"Oktober 2026","rekap_nilai":88.0,"rekap_aktivitas":"2 tugas dikumpulkan, 2 tepat waktu","tanggal_dibuat":"2026-10-31"}]};
-const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],NOW='2026-11-25 09:00:00';
+const EMPTY_D = {
+  pengguna:[], guru:[], pelajar:[], wali_pelajar:[],
+  hubungan_wali_pelajar:[], kelas:[], keanggotaan_kelas:[],
+  materi:[], tugas:[], pengumpulan:[], penilaian:[],
+  diskusi:[], komentar:[], laporan_perkembangan:[]
+};
+let D = JSON.parse(JSON.stringify(EMPTY_D));
+let DB_OK = false;
+let DB_ERR = '';
+
+const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+let NOW='2026-12-11 09:00:00';
 const RN={guru:'Guru',pelajar:'Pelajar',wali:'Wali'};
-let S={role:'guru',uid:1,view:'home',kid:null,tab:'stream',tid:null,did:null};
-const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=s=>{if(!s)return '-';const[a,b]=s.split(' '),[y,m,d]=a.split('-');return +d+' '+MON[m-1]+' '+y+(b?' '+b.slice(0,5):'')};
-const nx=t=>Math.max(0,...D[t].map(r=>Object.values(r)[0]))+1;
-const U=i=>D.pengguna.find(x=>x.id_pengguna===i),
- gU=i=>U(D.guru.find(g=>g.id_guru===i).id_pengguna),pU=i=>U(D.pelajar.find(g=>g.id_pelajar===i).id_pengguna),wU=i=>U(D.wali_pelajar.find(g=>g.id_wali_pelajar===i).id_pengguna),
- K=i=>D.kelas.find(k=>k.id_kelas===i),T=i=>D.tugas.find(t=>t.id_tugas===i),
- PG=(t,p)=>D.pengumpulan.find(x=>x.id_tugas===t&&x.id_pelajar===p),PN=pg=>pg&&D.penilaian.find(x=>x.id_pengumpulan===pg.id_pengumpulan),
- mem=(k,all)=>D.keanggotaan_kelas.filter(m=>m.id_kelas===k&&(all||m.status==='aktif')),
- late=(pg,t)=>!!(pg&&pg.waktu_kumpul&&pg.waktu_kumpul>t.tenggat),
- meU=()=>S.role==='guru'?gU(S.uid):S.role==='pelajar'?pU(S.uid):wU(S.uid);
+const PER=[
+  ['Agustus 2026',8],
+  ['September 2026',9],
+  ['Oktober 2026',10],
+  ['November 2026',11],
+  ['Desember 2026',12]
+];
+
+/* Tema warna & ilustrasi geometris untuk tiap mata pelajaran */
+const THEMES=[
+  {bg:'linear-gradient(135deg,#1967d2 0%,#1a73e8 60%,#4285f4 100%)',solid:'#1967d2',art:'math'},
+  {bg:'linear-gradient(135deg,#137333 0%,#1e8e3e 60%,#34a853 100%)',solid:'#137333',art:'book'},
+  {bg:'linear-gradient(135deg,#007b83 0%,#0097a7 60%,#26c6da 100%)',solid:'#007b83',art:'code'},
+  {bg:'linear-gradient(135deg,#b06000 0%,#d96b00 60%,#f29900 100%)',solid:'#b06000',art:'atom'},
+  {bg:'linear-gradient(135deg,#7627bb 0%,#9334e6 60%,#af5cf7 100%)',solid:'#7627bb',art:'book'},
+  {bg:'linear-gradient(135deg,#3c4043 0%,#5f6368 60%,#80868b 100%)',solid:'#3c4043',art:'code'}
+];
+const ARTS={
+  math:`<svg class="art" viewBox="0 0 200 140"><circle cx="150" cy="40" r="28" fill="none" stroke="#fff" stroke-width="6"/><polygon points="75,115 110,45 145,115" fill="none" stroke="#fff" stroke-width="6"/><rect x="25" y="30" width="44" height="44" rx="6" fill="none" stroke="#fff" stroke-width="6"/><line x1="155" y1="85" x2="185" y2="115" stroke="#fff" stroke-width="6" stroke-linecap="round"/><line x1="185" y1="85" x2="155" y2="115" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`,
+  book:`<svg class="art" viewBox="0 0 200 140"><rect x="45" y="24" width="110" height="92" rx="8" fill="none" stroke="#fff" stroke-width="6"/><line x1="100" y1="24" x2="100" y2="116" stroke="#fff" stroke-width="5"/><line x1="60" y1="48" x2="88" y2="48" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="60" y1="68" x2="88" y2="68" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="112" y1="48" x2="140" y2="48" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="112" y1="68" x2="140" y2="68" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`,
+  code:`<svg class="art" viewBox="0 0 200 140"><rect x="30" y="24" width="140" height="92" rx="10" fill="none" stroke="#fff" stroke-width="6"/><polyline points="75,55 55,70 75,85" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="125,55 145,70 125,85" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><line x1="107" y1="50" x2="93" y2="90" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`,
+  atom:`<svg class="art" viewBox="0 0 200 140"><circle cx="115" cy="70" r="10" fill="#fff"/><ellipse cx="115" cy="70" rx="58" ry="22" fill="none" stroke="#fff" stroke-width="5" transform="rotate(-25 115 70)"/><ellipse cx="115" cy="70" rx="58" ry="22" fill="none" stroke="#fff" stroke-width="5" transform="rotate(35 115 70)"/><ellipse cx="115" cy="70" rx="58" ry="22" fill="none" stroke="#fff" stroke-width="5" transform="rotate(90 115 70)"/></svg>`
+};
+const AV_COLORS=['#1a73e8','#137333','#d93025','#e37400','#9334e6','#007b83','#c2185b','#3949ab'];
+
+let S={role:'guru',uid:null,view:'home',kid:null,tab:'stream',tid:null,did:null,auth:false};
+let LR='guru';
+let sideOpen=window.innerWidth>860;
+
+/* Helpers */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const escJs=s=>esc(s).replace(/'/g,"&#39;");
+const fmt=s=>{if(!s)return '-';const c=String(s).replace('T',' ').slice(0,19);const[a,b]=c.split(' '),[y,m,d]=a.split('-');return +d+' '+MON[m-1]+' '+y+(b?' '+b.slice(0,5):'')};
+const U=i=>D.pengguna.find(x=>x.id_pengguna===i)||{nama:'-',email:'-',peran:''};
+const gU=i=>{const g=D.guru.find(x=>x.id_guru===i);return g?U(g.id_pengguna):{nama:'-',email:'-'}};
+const pU=i=>{const p=D.pelajar.find(x=>x.id_pelajar===i);return p?U(p.id_pengguna):{nama:'-',email:'-'}};
+const wU=i=>{const w=D.wali_pelajar.find(x=>x.id_wali_pelajar===i);return w?U(w.id_pengguna):{nama:'-',email:'-'}};
+const K=i=>D.kelas.find(k=>k.id_kelas===i);
+const T=i=>D.tugas.find(t=>t.id_tugas===i);
+const PG=(t,p)=>D.pengumpulan.find(x=>x.id_tugas===t&&x.id_pelajar===p);
+const PN=pg=>pg&&D.penilaian.find(x=>x.id_pengumpulan===pg.id_pengumpulan);
+const mem=(k,all)=>D.keanggotaan_kelas.filter(m=>m.id_kelas===k&&(all||m.status==='aktif'));
+const late=(pg,t)=>!!(pg&&pg.waktu_kumpul&&pg.waktu_kumpul>t.tenggat);
+const meU=()=>S.role==='guru'?gU(S.uid):S.role==='pelajar'?pU(S.uid):wU(S.uid);
+const themeOf=kid=>THEMES[(Math.max(1,kid)-1)%THEMES.length];
+const avColor=name=>AV_COLORS[[...String(name||'A')].reduce((a,c)=>a+c.charCodeAt(0),0)%AV_COLORS.length];
+const initials=name=>String(name||'?').split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+const avatar=(name,cls='')=>`<span class="avatar ${cls}" style="background:${avColor(name)}">${esc(initials(name))}</span>`;
 const tag=(t,k='')=>`<span class="tag ${k}">${esc(t)}</span>`;
-function st(t,p){const pg=PG(t.id_tugas,p),pn=PN(pg);
- if(!pg)return tag('Belum dikumpulkan','wn');if(pg.status==='Assigned')return tag('Assigned','wn');
- return (late(pg,t)?tag('Terlambat','wn')+' ':'')+(pn?tag('Nilai '+pn.nilai,'ok'):tag('Menunggu penilaian'))}
-function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2400)}
-function openM(h){$('mbox').innerHTML=h;$('modal').style.display='flex'}function closeM(){$('modal').style.display='none'}
-const ids={guru:()=>D.guru.map(g=>[g.id_guru,gU(g.id_guru).nama]),pelajar:()=>D.pelajar.map(g=>[g.id_pelajar,pU(g.id_pelajar).nama]),wali:()=>D.wali_pelajar.map(g=>[g.id_wali_pelajar,wU(g.id_wali_pelajar).nama])};
-function setRole(r){S={role:r,uid:ids[r]()[0][0],view:'home',kid:null,tab:'stream',tid:null,did:null};render()}
-function setUser(i){S.uid=i;S.view='home';S.tid=S.did=null;render()}
-function go(v,k){S.view=v;S.kid=k||null;S.tab='stream';S.tid=S.did=null;render()}
-function tab(t){S.tab=t;S.tid=S.did=null;render()}
-const myK=()=>S.role==='guru'?D.kelas.filter(k=>k.id_guru===S.uid):D.keanggotaan_kelas.filter(m=>m.id_pelajar===S.uid&&m.status==='aktif').map(m=>K(m.id_kelas));
+
+const ids={
+  guru:()=>D.guru.map(g=>[g.id_guru,gU(g.id_guru).nama]),
+  pelajar:()=>D.pelajar.map(g=>[g.id_pelajar,pU(g.id_pelajar).nama]),
+  wali:()=>D.wali_pelajar.map(g=>[g.id_wali_pelajar,wU(g.id_wali_pelajar).nama])
+};
+const em=(r,i)=>(r==='guru'?gU(i):r==='pelajar'?pU(i):wU(i)).email;
+const myK=()=>S.role==='guru'?D.kelas.filter(k=>k.id_guru===S.uid):D.keanggotaan_kelas.filter(m=>m.id_pelajar===S.uid&&m.status==='aktif').map(m=>K(m.id_kelas)).filter(Boolean);
 const kids=()=>D.hubungan_wali_pelajar.filter(h=>h.id_wali_pelajar===S.uid).map(h=>h.id_pelajar);
 
-function render(){
- $('roles').innerHTML=Object.keys(RN).map(r=>`<button class="${S.role===r?'on':''}" onclick="setRole('${r}')">${RN[r]}</button>`).join('');
- $('usr').innerHTML=ids[S.role]().map(([i,n])=>`<option value="${i}" ${i===S.uid?'selected':''}>${esc(n)}</option>`).join('');
- $('app').innerHTML=S.role==='wali'?wali():S.view==='home'?home():kelasView();
+/* Normalisasi tipe angka & timestamp dari Supabase (PostgreSQL) agar strict equality (===) dan perbandingan tanggal selalu akurat */
+function normalizeDB(raw){
+  const NUM_KEYS = new Set([
+    'id_pengguna','id_guru','id_pelajar','id_wali_pelajar','id_kelas',
+    'id_materi','id_tugas','id_pengumpulan','id_penilaian','id_diskusi',
+    'id_komentar','id_laporan','nilai','nilai_maksimal','rekap_nilai'
+  ]);
+  const TS_KEYS = new Set([
+    'tanggal_unggah','tenggat','waktu_kumpul','tanggal_penilaian',
+    'tanggal_dibuat','waktu_kirim'
+  ]);
+  const out = {};
+  for(const k of Object.keys(EMPTY_D)){
+    const arr = Array.isArray(raw[k]) ? raw[k] : [];
+    out[k] = arr.map(row => {
+      const obj = {};
+      for(const [fk, fv] of Object.entries(row)){
+        if(NUM_KEYS.has(fk) && fv !== null && fv !== ''){
+          obj[fk] = Number(fv);
+        } else if(TS_KEYS.has(fk) && typeof fv === 'string'){
+          obj[fk] = fv.replace('T', ' ').slice(0, 19);
+        } else if(fk === 'kode_kelas' && typeof fv === 'string'){
+          obj[fk] = fv.trim();
+        } else {
+          obj[fk] = fv;
+        }
+      }
+      return obj;
+    });
+  }
+  return out;
 }
-function home(){
- const G=S.role==='guru',ks=myK();let stats='';
- if(G){const ids=ks.map(k=>k.id_kelas),ts=D.tugas.filter(t=>ids.includes(t.id_kelas)).map(t=>t.id_tugas),
-  pend=D.pengumpulan.filter(p=>ts.includes(p.id_tugas)&&p.status==='Submitted'&&!PN(p)).length,
-  sw=new Set(D.keanggotaan_kelas.filter(m=>ids.includes(m.id_kelas)&&m.status==='aktif').map(m=>m.id_pelajar)).size;
-  stats=`<div class="stats"><div class="card"><b>${ks.length}</b><span class="mu">Kelas</span></div><div class="card"><b>${sw}</b><span class="mu">Pelajar aktif</span></div><div class="card"><b>${ts.length}</b><span class="mu">Tugas</span></div><div class="card"><b>${pend}</b><span class="mu">Perlu dinilai</span></div></div>`}
- else{const n=D.penilaian.filter(p=>{const g=D.pengumpulan.find(x=>x.id_pengumpulan===p.id_pengumpulan);return g.id_pelajar===S.uid}).map(p=>p.nilai);
-  stats=`<div class="stats"><div class="card"><b>${ks.length}</b><span class="mu">Kelas aktif</span></div><div class="card"><b>${n.length?(n.reduce((a,b)=>a+b,0)/n.length).toFixed(1):'-'}</b><span class="mu">Rata-rata nilai</span></div><div class="card"><b>${n.length}</b><span class="mu">Tugas dinilai</span></div></div>`}
- return `<div class="row"><h2 style="flex:1">${G?'Kelas yang saya ampu':'Kelas saya'}</h2><button class="b" onclick="${G?'kelasForm()':'joinForm()'}">${G?'+ Buat kelas':'+ Gabung kelas'}</button></div>${stats}
- <div class="grid">${ks.map(k=>`<div class="card click" onclick="go('kelas',${k.id_kelas})"><div class="cover"></div><h3>${esc(k.nama_kelas)}</h3><div class="mu">${esc(k.mata_pelajaran)} · ${esc(gU(k.id_guru).nama)}</div><div class="mu" style="margin-top:6px">${mem(k.id_kelas).length} pelajar · ${D.tugas.filter(t=>t.id_kelas===k.id_kelas).length} tugas · ${D.materi.filter(t=>t.id_kelas===k.id_kelas).length} materi</div></div>`).join('')||'<p class="mu">Belum ada kelas.</p>'}</div>`}
 
-function wali(){
- const w=D.wali_pelajar.find(x=>x.id_wali_pelajar===S.uid);
- return `<h2>Pemantauan pelajar</h2><p class="mu">${esc(wU(S.uid).nama)} · ${esc(w.no_telepon)} · hanya dapat memantau, tanpa akses penuh ke kelas.</p><div class="stack">${kids().map(p=>{
-  const ls=D.laporan_perkembangan.filter(l=>l.id_pelajar===p),gs=D.pengumpulan.filter(g=>g.id_pelajar===p);
-  return `<div class="card"><h3>${esc(pU(p).nama)}</h3><div class="mu">${esc(pU(p).email)}</div><div class="mu">Kelas: ${D.keanggotaan_kelas.filter(m=>m.id_pelajar===p).map(m=>esc(K(m.id_kelas).nama_kelas)+(m.status==='keluar'?' (keluar)':'')).join(', ')}</div>
-  <h3 style="margin-top:12px">Laporan perkembangan</h3><div class="scroll"><table><tr><th>Periode</th><th>Rata-rata</th><th>Aktivitas</th><th>Dibuat</th></tr>${ls.map(l=>`<tr><td>${l.periode}</td><td><b>${l.rekap_nilai}</b></td><td>${esc(l.rekap_aktivitas)}</td><td>${fmt(l.tanggal_dibuat)}</td></tr>`).join('')||'<tr><td colspan="4" class="mu">Belum ada laporan.</td></tr>'}</table></div>
-  <h3 style="margin-top:12px">Nilai tugas</h3><div class="scroll"><table><tr><th>Kelas</th><th>Tugas</th><th>Status</th><th>Umpan balik</th></tr>${gs.map(g=>{const t=T(g.id_tugas),n=PN(g);return `<tr><td>${esc(K(t.id_kelas).nama_kelas)}</td><td>${esc(t.judul)}</td><td>${st(t,p)}</td><td>${n?esc(n.umpan_balik):'-'}</td></tr>`}).join('')}</table></div></div>`}).join('')}</div>`}
+function updateDbBadge(){}
+
+/* ==================== KONFIGURASI SUPABASE ==================== */
+const SUPABASE_URL = 'https://vwdavswrxivbjifiqjsa.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_hQxFmwSCAG3j1zNeDzFp9A_exIYJYyE';
+let sb = null;
+
+function getSB() {
+  if (!SUPABASE_KEY || SUPABASE_KEY === 'MASUKKAN_ANON_KEY_KAMU_DI_SINI') {
+    throw new Error('SUPABASE_KEY belum diisi. Buka index.html lalu ganti MASUKKAN_ANON_KEY_KAMU_DI_SINI dengan Anon / Publishable Key dari Supabase Dashboard > Project Settings > API.');
+  }
+  if (!window.supabase) {
+    throw new Error('Library Supabase JS gagal dimuat. Pastikan perangkat terhubung ke internet.');
+  }
+  if (!sb) {
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  }
+  return sb;
+}
+
+function getNowStr() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
+async function apiCall(action, payload = {}) {
+  const client = getSB();
+  const now = getNowStr();
+  const today = now.slice(0, 10);
+
+  if (action === 'load') {
+    const tables = [
+      'pengguna', 'guru', 'pelajar', 'wali_pelajar',
+      'hubungan_wali_pelajar', 'kelas', 'keanggotaan_kelas',
+      'materi', 'tugas', 'pengumpulan', 'penilaian',
+      'diskusi', 'komentar', 'laporan_perkembangan'
+    ];
+    const results = await Promise.all(tables.map(t => client.from(t).select('*')));
+    const data = {};
+    tables.forEach((t, idx) => {
+      if (results[idx].error) {
+        throw new Error(`Gagal memuat tabel ${t}: ${results[idx].error.message}`);
+      }
+      data[t] = results[idx].data || [];
+    });
+    return { ok: true, data, server_time: now };
+  }
+
+  if (action === 'add_kelas') {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let kode = '';
+    for (let i = 0; i < 7; i++) kode += chars[Math.floor(Math.random() * chars.length)];
+    const { data, error } = await client.from('kelas').insert([{
+      id_guru: payload.id_guru,
+      nama_kelas: payload.nama_kelas,
+      mata_pelajaran: payload.mata_pelajaran,
+      kode_kelas: kode,
+      deskripsi: payload.deskripsi || ''
+    }]).select().single();
+    if (error) throw new Error(error.message);
+    return { ok: true, id_kelas: data.id_kelas, kode_kelas: kode };
+  }
+
+  if (action === 'join_kelas') {
+    const kode = String(payload.kode_kelas || '').trim().toUpperCase();
+    const { data: kelas, error: kErr } = await client.from('kelas').select('*').ilike('kode_kelas', kode).maybeSingle();
+    if (kErr) throw new Error(kErr.message);
+    if (!kelas) throw new Error('Kode kelas tidak ditemukan');
+
+    const { data: ex, error: exErr } = await client.from('keanggotaan_kelas')
+      .select('*').eq('id_kelas', kelas.id_kelas).eq('id_pelajar', payload.id_pelajar).maybeSingle();
+    if (exErr) throw new Error(exErr.message);
+
+    if (ex) {
+      if (ex.status === 'aktif') throw new Error('Anda sudah tergabung di kelas ini');
+      const { error } = await client.from('keanggotaan_kelas')
+        .update({ status: 'aktif', tanggal_bergabung: today })
+        .eq('id_kelas', kelas.id_kelas).eq('id_pelajar', payload.id_pelajar);
+      if (error) throw new Error(error.message);
+    } else {
+      const { error } = await client.from('keanggotaan_kelas').insert([{
+        id_kelas: kelas.id_kelas,
+        id_pelajar: payload.id_pelajar,
+        tanggal_bergabung: today,
+        status: 'aktif'
+      }]);
+      if (error) throw new Error(error.message);
+    }
+    return { ok: true, nama_kelas: kelas.nama_kelas };
+  }
+
+  if (action === 'keluar_kelas') {
+    const { error } = await client.from('keanggotaan_kelas')
+      .update({ status: 'keluar' })
+      .eq('id_kelas', payload.id_kelas).eq('id_pelajar', payload.id_pelajar);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  }
+
+  if (action === 'add_tugas') {
+    const { data, error } = await client.from('tugas').insert([{
+      id_kelas: payload.id_kelas,
+      judul: payload.judul,
+      instruksi: payload.instruksi || '',
+      tenggat: payload.tenggat || now,
+      nilai_maksimal: 100
+    }]).select().single();
+    if (error) throw new Error(error.message);
+    return { ok: true, id_tugas: data.id_tugas };
+  }
+
+  if (action === 'del_tugas') {
+    const { error } = await client.from('tugas').delete().eq('id_tugas', payload.id_tugas);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  }
+
+  if (action === 'kumpul_tugas') {
+    const { data: ex } = await client.from('pengumpulan')
+      .select('id_pengumpulan').eq('id_tugas', payload.id_tugas).eq('id_pelajar', payload.id_pelajar).maybeSingle();
+    if (ex) {
+      const { error } = await client.from('pengumpulan')
+        .update({ berkas: payload.berkas, waktu_kumpul: now, status: 'Submitted' })
+        .eq('id_pengumpulan', ex.id_pengumpulan);
+      if (error) throw new Error(error.message);
+    } else {
+      const { error } = await client.from('pengumpulan').insert([{
+        id_tugas: payload.id_tugas,
+        id_pelajar: payload.id_pelajar,
+        berkas: payload.berkas,
+        waktu_kumpul: now,
+        status: 'Submitted'
+      }]);
+      if (error) throw new Error(error.message);
+    }
+    return { ok: true };
+  }
+
+  if (action === 'save_nilai') {
+    const { data: pg } = await client.from('pengumpulan')
+      .select('id_pengumpulan').eq('id_tugas', payload.id_tugas).eq('id_pelajar', payload.id_pelajar).maybeSingle();
+    if (!pg) throw new Error('Pengumpulan tidak ditemukan');
+
+    const { data: ex } = await client.from('penilaian')
+      .select('id_penilaian').eq('id_pengumpulan', pg.id_pengumpulan).maybeSingle();
+    if (ex) {
+      const { error } = await client.from('penilaian')
+        .update({ nilai: payload.nilai, umpan_balik: payload.umpan_balik, tanggal_penilaian: now, id_guru: payload.id_guru })
+        .eq('id_penilaian', ex.id_penilaian);
+      if (error) throw new Error(error.message);
+    } else {
+      const { error } = await client.from('penilaian').insert([{
+        id_pengumpulan: pg.id_pengumpulan,
+        id_guru: payload.id_guru,
+        nilai: payload.nilai,
+        umpan_balik: payload.umpan_balik,
+        tanggal_penilaian: now
+      }]);
+      if (error) throw new Error(error.message);
+    }
+    return { ok: true };
+  }
+
+  if (action === 'add_materi') {
+    const { error } = await client.from('materi').insert([{
+      id_kelas: payload.id_kelas,
+      judul: payload.judul,
+      deskripsi: payload.deskripsi || '',
+      berkas: payload.berkas,
+      tanggal_unggah: now
+    }]);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  }
+
+  if (action === 'del_materi') {
+    const { error } = await client.from('materi').delete().eq('id_materi', payload.id_materi);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  }
+
+  if (action === 'add_diskusi') {
+    const { error } = await client.from('diskusi').insert([{
+      id_kelas: payload.id_kelas,
+      topik: payload.topik,
+      tanggal_dibuat: now
+    }]);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  }
+
+  if (action === 'add_komentar') {
+    const { error } = await client.from('komentar').insert([{
+      id_diskusi: payload.id_diskusi,
+      id_pengguna: payload.id_pengguna,
+      isi: payload.isi,
+      waktu_kirim: now
+    }]);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  }
+
+  if (action === 'gen_laporan') {
+    const kelas = K(payload.id_kelas);
+    if (!kelas) throw new Error('Kelas tidak ditemukan');
+    const members = mem(payload.id_kelas).map(m => m.id_pelajar);
+    const tugasKelas = D.tugas.filter(t => t.id_kelas === payload.id_kelas);
+    let count = 0;
+
+    for (const pid of members) {
+      const rows = tugasKelas.map(t => {
+        const pg = PG(t.id_tugas, pid);
+        if (!pg || pg.status !== 'Submitted' || !pg.waktu_kumpul) return null;
+        const m = Number(String(pg.waktu_kumpul).slice(5, 7));
+        if (m !== Number(payload.bulan)) return null;
+        return { pg, t, pn: PN(pg) };
+      }).filter(Boolean);
+
+      const nilaiList = rows.filter(r => r.pn).map(r => Number(r.pn.nilai));
+      if (!nilaiList.length) continue;
+
+      const tepat = rows.filter(r => r.pg.waktu_kumpul <= r.t.tenggat).length;
+      const avg = +(nilaiList.reduce((a, b) => a + b, 0) / nilaiList.length).toFixed(2);
+      const aktivitas = `${rows.length} tugas dikumpulkan, ${tepat} tepat waktu`;
+
+      const { data: ex } = await client.from('laporan_perkembangan')
+        .select('id_laporan').eq('id_pelajar', pid).eq('periode', payload.periode).eq('id_guru', kelas.id_guru).maybeSingle();
+      if (ex) {
+        const { error } = await client.from('laporan_perkembangan')
+          .update({ rekap_nilai: avg, rekap_aktivitas: aktivitas, tanggal_dibuat: today })
+          .eq('id_laporan', ex.id_laporan);
+        if (error) throw new Error(error.message);
+      } else {
+        const { error } = await client.from('laporan_perkembangan').insert([{
+          id_pelajar: pid,
+          id_guru: kelas.id_guru,
+          periode: payload.periode,
+          rekap_nilai: avg,
+          rekap_aktivitas: aktivitas,
+          tanggal_dibuat: today
+        }]);
+        if (error) throw new Error(error.message);
+      }
+      count++;
+    }
+    return { ok: true, count };
+  }
+
+  throw new Error('Aksi tidak dikenal: ' + action);
+}
+
+async function syncDB(silent=false){
+  try {
+    const res = await apiCall('load');
+    D = normalizeDB(res.data);
+    if(res.server_time) NOW = res.server_time;
+    DB_OK = true;
+    DB_ERR = '';
+  } catch(e) {
+    DB_OK = false;
+    DB_ERR = e.message;
+    if(!silent) toast(e.message);
+  }
+  updateDbBadge();
+  render();
+}
+
+function saveSession(){
+  try{
+    if(S.auth) sessionStorage.setItem('cls_sess', JSON.stringify({role:S.role, uid:S.uid}));
+    else sessionStorage.removeItem('cls_sess');
+  }catch{}
+}
+function loadSession(){
+  try{
+    const raw = sessionStorage.getItem('cls_sess');
+    if(!raw) return;
+    const ss = JSON.parse(raw);
+    if(ss && ss.role && ss.uid && ids[ss.role]().some(([i])=>i===ss.uid)){
+      S.role = ss.role; S.uid = ss.uid; S.auth = true;
+    }
+  }catch{}
+}
+
+function toast(m){
+  const t=$('toast');t.textContent=m;t.style.display='block';
+  clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',2800);
+}
+function openM(h){$('mbox').innerHTML=h;$('modal').style.display='flex'}
+function closeM(){$('modal').style.display='none'}
+function copyCode(c){
+  if(navigator.clipboard)navigator.clipboard.writeText(c);
+  toast('Kode kelas '+c+' berhasil disalin');
+}
+
+/* Tooltip Grafik Interaktif */
+function showTip(evt,title,val,sub=''){
+  const el=$('chartTip');
+  el.innerHTML=`<div style="font-weight:600;margin-bottom:2px">${esc(title)}</div><div>${esc(val)}</div>${sub?`<div style="opacity:.82;font-size:11px;margin-top:2px">${esc(sub)}</div>`:''}`;
+  el.style.display='block';
+  const x=Math.min(window.innerWidth-250,evt.clientX+14);
+  const y=Math.max(10,evt.clientY-36);
+  el.style.left=x+'px';el.style.top=y+'px';
+}
+function hideTip(){$('chartTip').style.display='none'}
+
+function toggleSide(forceClose){
+  sideOpen=forceClose?false:!sideOpen;
+  applySide();
+}
+function applySide(){
+  const sb=$('sidebar'),bd=$('backdrop');
+  if(!S.auth){sb.classList.add('collapsed');bd.classList.remove('show');return}
+  sb.classList.toggle('collapsed',!sideOpen);
+  bd.classList.toggle('show',sideOpen&&window.innerWidth<=860);
+}
+window.addEventListener('resize',()=>{if(S.auth)applySide()});
+
+function masuk(r,i){
+  closeM();
+  S={role:r,uid:i,view:'home',kid:null,tab:'stream',tid:null,did:null,auth:true};
+  saveSession();
+  sideOpen=window.innerWidth>860;
+  render();
+}
+function logout(){
+  closeM();
+  S={role:'guru',uid:null,view:'home',kid:null,tab:'stream',tid:null,did:null,auth:false};
+  saveSession();
+  LR='guru';
+  render();
+  toast('Anda telah keluar dari Classroom');
+}
+function go(v,k){
+  if(!S.auth)return;
+  S.view=v;S.kid=k||null;S.tab='stream';S.tid=S.did=null;
+  if(window.innerWidth<=860)sideOpen=false;
+  render();
+}
+function tab(t){S.tab=t;S.tid=S.did=null;render()}
+function quickAction(){if(S.role==='guru')kelasForm();else if(S.role==='pelajar')joinForm()}
+
+/* Status & Rekap Helpers */
+function st(t,p){
+  const pg=PG(t.id_tugas,p),pn=PN(pg);
+  if(!pg||pg.status!=='Submitted')return tag('Belum dikerjakan','wn')+(t.tenggat<NOW?' '+tag('Lewat tenggat','err'):'');
+  return (late(pg,t)?tag('Terlambat','wn')+' ':'')+(pn?tag('Nilai '+pn.nilai,'ok'):tag('Menunggu nilai'));
+}
+const sc=a=>`<div class="stats-grid">${a.map(([n,l,c])=>`<div class="stat-card" style="--stat-c:${c||'#1a73e8'}"><span class="stat-val">${n}</span><span class="stat-lbl">${l}</span></div>`).join('')}</div>`;
+const rowsOf=p=>D.keanggotaan_kelas.filter(m=>m.id_pelajar===p&&m.status==='aktif')
+  .flatMap(m=>D.tugas.filter(t=>t.id_kelas===m.id_kelas).map(t=>{
+    const pg=PG(t.id_tugas,p);
+    return{t,k:K(t.id_kelas),pg,pn:PN(pg),sub:!!pg&&pg.status==='Submitted'};
+  })).filter(x=>x.k);
+const sum=p=>{
+  const r=rowsOf(p);
+  return{
+    tot:r.length,
+    belum:r.filter(x=>!x.sub).length,
+    tel:r.filter(x=>x.sub&&late(x.pg,x.t)).length,
+    tunggu:r.filter(x=>x.sub&&!x.pn).length,
+    nilai:r.filter(x=>x.pn).length
+  };
+};
+function gSum(ks){
+  let b=0,l=0,w=0,d=0;
+  ks.forEach(k=>D.tugas.filter(t=>t.id_kelas===k.id_kelas).forEach(t=>mem(k.id_kelas).forEach(m=>{
+    const g=PG(t.id_tugas,m.id_pelajar);
+    if(!g||g.status!=='Submitted')b++;
+    else{if(late(g,t))l++;if(!PN(g))w++;else d++}
+  })));
+  return{b,l,w,d};
+}
+
+/* ==================== KOMPONEN GRAFIK SVG INTERAKTIF ==================== */
+function svgBarChart(items,opts={}){
+  if(!items.length)return '<p class="mu" style="padding:18px 0">Belum ada data untuk ditampilkan.</p>';
+  const W=460,H=225,pL=36,pR=14,pT=22,pB=50;
+  const cW=W-pL-pR,cH=H-pT-pB;
+  const maxV=opts.max||100;
+  const kkm=opts.kkm||null;
+  const step=cW/items.length;
+  const bw=Math.min(40,Math.max(16,step*0.58));
+
+  const grids=[0,25,50,75,100].filter(v=>v<=maxV).map(v=>{
+    const y=pT+cH-(v/maxV)*cH;
+    return `<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="#eceff1" stroke-width="1"/>
+            <text x="${pL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#5f6368">${v}</text>`;
+  }).join('');
+
+  const kkmLine=kkm?(()=>{
+    const y=pT+cH-(kkm/maxV)*cH;
+    return `<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="#e37400" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text x="${W-pR}" y="${y-4}" text-anchor="end" font-size="10" font-weight="600" fill="#e37400">KKM ${kkm}</text>`;
+  })():'';
+
+  const bars=items.map((it,idx)=>{
+    const x=pL+idx*step+(step-bw)/2;
+    const h=Math.max(3,(it.val/maxV)*cH);
+    const y=pT+cH-h;
+    const col=it.color||(it.val>=80?'#1e8e3e':it.val>=75?'#1a73e8':'#e37400');
+    const short=it.label.length>12?it.label.slice(0,11)+'…':it.label;
+    const statusTxt=kkm?(it.val>=kkm?'Tuntas (≥ KKM '+kkm+')':'Perlu bimbingan (< KKM '+kkm+')'):(it.sub||'');
+    return `<g style="cursor:pointer"
+      onmousemove="showTip(event,'${escJs(it.label)}','Nilai: ${it.val}','${escJs(statusTxt)}')"
+      onmouseleave="hideTip()">
+      <rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${col}"/>
+      <text x="${x+bw/2}" y="${y-5}" text-anchor="middle" font-size="11" font-weight="600" fill="#202124">${it.val}</text>
+      <text x="${x+bw/2}" y="${H-pB+16}" text-anchor="middle" font-size="10.5" fill="#5f6368">${esc(short)}</text>
+    </g>`;
+  }).join('');
+
+  return `<div class="svg-wrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik batang">${grids}${kkmLine}${bars}</svg></div>`;
+}
+
+function svgLineChart(points,opts={}){
+  if(!points.length)return '<p class="mu" style="padding:18px 0">Belum ada data laporan berkala.</p>';
+  const W=460,H=225,pL=36,pR=24,pT=24,pB=42;
+  const cW=W-pL-pR,cH=H-pT-pB;
+  const maxV=opts.max||100;
+  const color=opts.color||'#1a73e8';
+  const gid='lg_'+Math.random().toString(36).slice(2,8);
+
+  const grids=[0,25,50,75,100].map(v=>{
+    const y=pT+cH-(v/maxV)*cH;
+    return `<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="#eceff1" stroke-width="1"/>
+            <text x="${pL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#5f6368">${v}</text>`;
+  }).join('');
+
+  const coords=points.map((pt,i)=>{
+    const x=points.length===1?pL+cW/2:pL+(i/(points.length-1))*cW;
+    const y=pT+cH-(pt.val/maxV)*cH;
+    return{...pt,x,y};
+  });
+
+  const linePts=coords.map(c=>`${c.x},${c.y}`).join(' ');
+  const areaPts=`${coords[0].x},${pT+cH} ${linePts} ${coords[coords.length-1].x},${pT+cH}`;
+
+  const dots=coords.map((c,i)=>{
+    const diff=i>0?+(c.val-coords[i-1].val).toFixed(1):0;
+    const diffTxt=i>0?(diff>=0?`Naik +${diff} poin dari periode sebelumnya`:`Turun ${diff} poin dari periode sebelumnya`):'Periode awal';
+    return `<g style="cursor:pointer"
+      onmousemove="showTip(event,'Periode ${escJs(c.label)}','Rata-rata: ${c.val}','${escJs(diffTxt)}')"
+      onmouseleave="hideTip()">
+      <circle cx="${c.x}" cy="${c.y}" r="12" fill="transparent"/>
+      <circle cx="${c.x}" cy="${c.y}" r="5.5" fill="#fff" stroke="${color}" stroke-width="2.5"/>
+      <text x="${c.x}" y="${c.y-10}" text-anchor="middle" font-size="11" font-weight="600" fill="#202124">${c.val}</text>
+      <text x="${c.x}" y="${H-14}" text-anchor="middle" font-size="11" fill="#5f6368">${esc(c.label)}</text>
+    </g>`;
+  }).join('');
+
+  return `<div class="svg-wrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik tren nilai">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${color}" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
+    </linearGradient></defs>
+    ${grids}
+    ${coords.length>1?`<polygon points="${areaPts}" fill="url(#${gid})"/>
+      <polyline points="${linePts}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`:''}
+    ${dots}
+  </svg></div>`;
+}
+
+function svgDonutChart(segments,centerVal,centerSub){
+  const total=segments.reduce((s,x)=>s+x.val,0);
+  if(!total)return '<p class="mu" style="padding:18px 0">Belum ada data.</p>';
+  const r=52,cx=72,cy=72,circ=2*Math.PI*r;
+  let offset=0;
+  const arcs=segments.filter(s=>s.val>0).map(s=>{
+    const frac=s.val/total;
+    const pct=Math.round(frac*100);
+    const len=frac*circ;
+    const el=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="18"
+      stroke-dasharray="${len} ${circ-len}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"
+      style="cursor:pointer"
+      onmousemove="showTip(event,'${escJs(s.label)}','Jumlah: ${s.val} (${pct}%)','Total keseluruhan: ${total}')"
+      onmouseleave="hideTip()"></circle>`;
+    offset+=len;
+    return el;
+  }).join('');
+
+  const legend=segments.map(s=>{
+    const pct=total?Math.round((s.val/total)*100):0;
+    return `<div class="legend-row">
+      <span style="display:flex;align-items:center;gap:8px"><span class="dot" style="background:${s.color}"></span>${esc(s.label)}</span>
+      <b>${s.val} <span class="mu">(${pct}%)</span></b>
+    </div>`;
+  }).join('');
+
+  return `<div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+    <svg width="144" height="144" viewBox="0 0 144 144" style="flex-shrink:0">
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f1f3f4" stroke-width="18"/>
+      ${arcs}
+      <text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="22" font-weight="700" fill="#202124">${esc(centerVal)}</text>
+      <text x="${cx}" y="${cy+15}" text-anchor="middle" font-size="11" fill="#5f6368">${esc(centerSub)}</text>
+    </svg>
+    <div class="legend" style="flex:1;min-width:150px">${legend}</div>
+  </div>`;
+}
+
+/* ==================== SIDEBAR ==================== */
+function renderSidebar(){
+  if(!S.auth){$('sidebar').innerHTML='';return}
+  const ks=S.role==='wali'?[]:myK();
+  const label=S.role==='guru'?'Mengajar':S.role==='pelajar'?'Terdaftar':'Pemantauan';
+  const g=S.role==='guru'?gSum(ks):null;
+  const s=S.role==='pelajar'?sum(S.uid):null;
+
+  let h=`<button class="nav-item ${S.view==='home'?'on':''}" onclick="go('home')">
+    <span>🏠</span><span>${S.role==='wali'?'Pemantauan Anak':'Beranda Kelas'}</span>
+  </button>`;
+
+  if(S.role!=='wali'){
+    const cnt=S.role==='guru'?g.w:s.belum;
+    const lbl=S.role==='guru'?'Perlu Dinilai':'Daftar Tugas';
+    h+=`<button class="nav-item ${S.view==='todo'?'on':''}" onclick="go('todo')">
+      <span>📋</span><span>${lbl}</span>${cnt?`<span class="badge-cnt">${cnt}</span>`:''}
+    </button>`;
+  }
+
+  h+=`<div class="nav-div"></div><div class="nav-label">${label}</div>`;
+
+  if(S.role==='wali'){
+    h+=kids().map(p=>`<div class="nav-item" style="cursor:default">
+      ${avatar(pU(p).nama,'sm')}
+      <div style="min-width:0"><span class="nav-title">${esc(pU(p).nama)}</span><span class="nav-sub">${esc(pU(p).email)}</span></div>
+    </div>`).join('');
+  }else{
+    h+=ks.map(k=>{
+      const th=themeOf(k.id_kelas);
+      return `<button class="nav-item ${S.view==='kelas'&&S.kid===k.id_kelas?'on':''}" onclick="go('kelas',${k.id_kelas})">
+        <span class="avatar sm" style="background:${th.solid}">${esc(k.nama_kelas[0])}</span>
+        <div style="min-width:0"><span class="nav-title">${esc(k.nama_kelas)}</span><span class="nav-sub">${esc(k.mata_pelajaran)}</span></div>
+      </button>`;
+    }).join('')||'<div class="mu" style="padding:8px 22px">Belum ada kelas</div>';
+  }
+  $('sidebar').innerHTML=h;
+}
+
+/* ==================== ERROR / LOGIN VIEW ==================== */
+function dbErrorView(){
+  return `<div class="err-banner">
+    <h3 style="margin:0 0 8px;color:var(--err)">Tidak dapat terhubung ke Database Supabase</h3>
+    <p style="margin:0 0 12px">${esc(DB_ERR)}</p>
+    <div style="font-size:13px;color:var(--tx);background:#fff;padding:12px 14px;border-radius:6px;border:1px solid #f5c2c0">
+      <b>Pastikan hal berikut sudah benar:</b>
+      <ol style="margin:6px 0 0 18px;padding:0">
+        <li>Buka file <code>index.html</code> dan isi <code>SUPABASE_KEY</code> dengan <b>Anon / Publishable Key</b> dari Supabase Dashboard &gt; <b>Project Settings &gt; API</b>.</li>
+        <li>Skrip SQL 14 tabel sudah dijalankan di <b>Supabase SQL Editor</b>.</li>
+        <li><b>Row Level Security (RLS)</b> pada tabel terkait tidak memblokir akses baca/tulis publik (atau sudah dibuatkan policy).</li>
+      </ol>
+    </div>
+    <div style="margin-top:12px"><button class="b" onclick="syncDB()">Coba Hubungkan Ulang</button></div>
+  </div>`;
+}
+
+function loginV(){
+  if(!DB_OK) return dbErrorView();
+  return `<div class="login-shell">
+    <div class="login-card">
+      <div style="text-align:center;margin-bottom:18px">
+        <svg width="48" height="48" viewBox="0 0 32 32" style="margin-bottom:8px;filter:drop-shadow(0 3px 6px rgba(24,128,56,.22))" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="#188038"/>
+          <path d="M16 8.5L6.5 13.2L16 18L25.5 13.2L16 8.5Z" fill="#ffffff"/>
+          <path d="M10 15.8V20.5C10 22.1 12.7 23.4 16 23.4C19.3 23.4 22 22.1 22 20.5V15.8L16 18.8L10 15.8Z" fill="#cdebd6"/>
+          <rect x="23.5" y="13.5" width="2" height="6.8" rx="1" fill="#fbbc04"/>
+        </svg>
+        <h2 style="margin:0 0 4px;font-size:22px">Masuk ke Classroom</h2>
+        <div class="mu">Pilih peran dan akun Anda untuk melanjutkan</div>
+      </div>
+      <div class="role-tabs">
+        ${Object.keys(RN).map(r=>`<button class="${LR===r?'on':''}" onclick="LR='${r}';render()">${RN[r]}</button>`).join('')}
+      </div>
+      <div class="stack">
+        ${ids[LR]().map(([i,n])=>`<div class="card click" style="padding:12px 14px;display:flex;align-items:center;gap:12px" onclick="masuk('${LR}',${i})">
+          ${avatar(n)}
+          <div style="min-width:0;flex:1">
+            <div style="font-weight:500;color:var(--tx-strong)">${esc(n)}</div>
+            <div class="mu" style="overflow:hidden;text-overflow:ellipsis">${esc(em(LR,i))}</div>
+          </div>
+          <span style="color:var(--mu)">→</span>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ==================== BERANDA (HOME) ==================== */
+function home(){
+  const G=S.role==='guru',ks=myK();
+  let statsHtml='',chartsHtml='';
+
+  if(G){
+    const g=gSum(ks);
+    const sw=new Set(D.keanggotaan_kelas.filter(m=>ks.some(k=>k.id_kelas===m.id_kelas)&&m.status==='aktif').map(m=>m.id_pelajar)).size;
+    const totTugas=D.tugas.filter(t=>ks.some(k=>k.id_kelas===t.id_kelas)).length;
+    statsHtml=sc([
+      [ks.length,'Kelas diampu','#1a73e8'],
+      [sw,'Pelajar aktif','#137333'],
+      [totTugas,'Total tugas','#007b83'],
+      [g.w,'Perlu dinilai','#e37400'],
+      [g.b,'Belum dikerjakan','#c5221f'],
+      [g.l,'Terlambat','#9334e6']
+    ]);
+
+    const avgPerKelas=ks.map(k=>{
+      const tids=D.tugas.filter(t=>t.id_kelas===k.id_kelas).map(t=>t.id_tugas);
+      const ns=D.pengumpulan.filter(p=>tids.includes(p.id_tugas)).map(PN).filter(Boolean).map(n=>n.nilai);
+      const avg=ns.length?+(ns.reduce((a,b)=>a+b,0)/ns.length).toFixed(1):0;
+      return{label:k.mata_pelajaran,val:avg,color:themeOf(k.id_kelas).solid};
+    });
+
+    const donutSegs=[
+      {label:'Sudah dinilai',val:g.d,color:'#1e8e3e'},
+      {label:'Menunggu penilaian',val:g.w,color:'#1a73e8'},
+      {label:'Belum dikerjakan',val:g.b,color:'#e37400'}
+    ];
+    const totSub=g.d+g.w+g.b;
+
+    chartsHtml=`<div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">Rata-rata Nilai per Kelas</div>
+        <div class="chart-sub">Arahkan kursor ke batang grafik untuk melihat detail</div>
+        ${svgBarChart(avgPerKelas,{kkm:75})}
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Status Pengumpulan Tugas</div>
+        <div class="chart-sub">Proporsi seluruh pengumpulan di kelas yang Anda ampu</div>
+        ${svgDonutChart(donutSegs,totSub,'Total slot')}
+      </div>
+    </div>`;
+  }else{
+    const s=sum(S.uid);
+    const n=D.penilaian.filter(x=>{const g=D.pengumpulan.find(p=>p.id_pengumpulan===x.id_pengumpulan);return g&&g.id_pelajar===S.uid}).map(x=>x.nilai);
+    const avg=n.length?(n.reduce((a,b)=>a+b,0)/n.length).toFixed(1):'-';
+    statsHtml=sc([
+      [ks.length,'Kelas aktif','#1a73e8'],
+      [s.tot,'Total tugas','#007b83'],
+      [avg,'Rata-rata nilai','#137333'],
+      [s.nilai,'Sudah dinilai','#1e8e3e'],
+      [s.tunggu,'Menunggu nilai','#e37400'],
+      [s.belum,'Belum dikerjakan','#c5221f']
+    ]);
+
+    const lp=D.laporan_perkembangan.filter(l=>l.id_pelajar===S.uid).sort((a,b)=>String(a.tanggal_dibuat).localeCompare(String(b.tanggal_dibuat)));
+    const trendPts=lp.map(l=>({label:l.periode.split(' ')[0],val:l.rekap_nilai}));
+    const donutSegs=[
+      {label:'Sudah dinilai',val:s.nilai,color:'#1e8e3e'},
+      {label:'Menunggu nilai',val:s.tunggu,color:'#1a73e8'},
+      {label:'Belum dikerjakan',val:s.belum,color:'#e37400'}
+    ];
+
+    chartsHtml=`<div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">Grafik Tren Nilai Saya</div>
+        <div class="chart-sub">Perkembangan rata-rata nilai dari laporan periode</div>
+        ${svgLineChart(trendPts,{color:'#1a73e8'})}
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Ringkasan Progres Tugas</div>
+        <div class="chart-sub">Status pengerjaan tugas di semua kelas aktif</div>
+        ${svgDonutChart(donutSegs,s.tot,'Tugas')}
+      </div>
+    </div>`;
+  }
+
+  const cards=ks.map(k=>{
+    const th=themeOf(k.id_kelas);
+    const guruName=gU(k.id_guru).nama;
+    const ts=D.tugas.filter(t=>t.id_kelas===k.id_kelas);
+    const ms=D.materi.filter(m=>m.id_kelas===k.id_kelas);
+    const upcoming=ts.slice(-2);
+    return `<div class="cls-card" onclick="go('kelas',${k.id_kelas})">
+      <div class="cls-banner" style="background:${th.bg}">
+        ${ARTS[th.art]||''}
+        <div>
+          <div class="cls-title">${esc(k.nama_kelas)}</div>
+          <div class="cls-sub">${esc(k.mata_pelajaran)}</div>
+        </div>
+        <div class="cls-sub">${esc(guruName)}</div>
+      </div>
+      <div class="cls-avatar-wrap">${avatar(guruName,'lg')}</div>
+      <div class="cls-body">
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--tx);margin-bottom:6px">${G?'Tugas terbaru di kelas ini':'Mendatang'}</div>
+          ${upcoming.map(t=>`<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px">• ${esc(t.judul)}</div>`).join('')||'<div>Belum ada tugas</div>'}
+        </div>
+        <div class="mu" style="margin-top:10px">${mem(k.id_kelas).length} pelajar · ${ts.length} tugas · ${ms.length} materi</div>
+      </div>
+      <div class="cls-foot" onclick="event.stopPropagation()">
+        <span class="mu">${G?'Kode: <b>'+k.kode_kelas+'</b>':'Aktif'}</span>
+        <div class="row" style="gap:2px">
+          <button class="icon-btn" title="Tugas Kelas" onclick="S.view='kelas';S.kid=${k.id_kelas};S.tab='tugas';render()">📝</button>
+          <button class="icon-btn" title="Nilai & Grafik" onclick="S.view='kelas';S.kid=${k.id_kelas};S.tab='nilai';render()">📊</button>
+          <button class="icon-btn" title="Laporan Perkembangan" onclick="S.view='kelas';S.kid=${k.id_kelas};S.tab='laporan';render()">📈</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `<div class="container">
+    <div class="between" style="margin-bottom:18px">
+      <div>
+        <h2 style="margin:0">${G?'Kelas yang Anda ampu':'Kelas Anda'}</h2>
+        <div class="mu">Ringkasan kelas dan grafik perkembangan semester ganjil 2026</div>
+      </div>
+      <button class="b pill" onclick="${G?'kelasForm()':'joinForm()'}">${G?'+ Buat kelas':'+ Gabung kelas'}</button>
+    </div>
+    ${statsHtml}
+    ${chartsHtml}
+    <h3 style="margin:8px 0 14px">Daftar Kelas</h3>
+    <div class="class-grid">${cards||'<p class="mu">Belum ada kelas.</p>'}</div>
+  </div>`;
+}
+
+/* ==================== DAFTAR TUGAS / PERLU DINILAI (GLOBAL) ==================== */
+function todoView(){
+  const G=S.role==='guru',ks=myK();
+  if(G){
+    const items=[];
+    ks.forEach(k=>D.tugas.filter(t=>t.id_kelas===k.id_kelas).forEach(t=>{
+      const ms=mem(k.id_kelas);
+      const sb=ms.map(m=>PG(t.id_tugas,m.id_pelajar)).filter(g=>g&&g.status==='Submitted');
+      const ungraded=sb.filter(g=>!PN(g)).length;
+      const graded=sb.filter(g=>PN(g)).length;
+      items.push({k,t,total:ms.length,sub:sb.length,ungraded,graded});
+    }));
+    return `<div class="container-narrow">
+      <div style="margin-bottom:16px">
+        <h2 style="margin:0 0 4px">Untuk Dinilai</h2>
+        <div class="mu">Rekap status penilaian tugas dari seluruh kelas yang Anda ampu</div>
+      </div>
+      <div class="stack">
+        ${items.map(x=>`<div class="card click" onclick="S.view='kelas';S.kid=${x.k.id_kelas};S.tab='tugas';S.tid=${x.t.id_tugas};render()">
+          <div class="between">
+            <div>
+              <span class="tag mu" style="margin-bottom:6px">${esc(x.k.nama_kelas)}</span>
+              <div style="font-weight:600;font-size:15px;color:var(--tx-strong)">${esc(x.t.judul)}</div>
+              <div class="mu">Tenggat ${fmt(x.t.tenggat)}</div>
+            </div>
+            <div class="row" style="gap:18px;text-align:center">
+              <div><div style="font-size:20px;font-weight:700;color:#e37400">${x.ungraded}</div><div class="mu">Perlu dinilai</div></div>
+              <div><div style="font-size:20px;font-weight:700;color:#137333">${x.graded}</div><div class="mu">Sudah dinilai</div></div>
+              <div><div style="font-size:20px;font-weight:700;color:var(--tx-strong)">${x.sub}/${x.total}</div><div class="mu">Diserahkan</div></div>
+            </div>
+          </div>
+        </div>`).join('')||'<div class="card mu">Belum ada tugas.</div>'}
+      </div>
+    </div>`;
+  }
+
+  const r=rowsOf(S.uid);
+  const belum=r.filter(x=>!x.sub);
+  const selesai=r.filter(x=>x.sub);
+  return `<div class="container-narrow">
+    <div style="margin-bottom:16px">
+      <h2 style="margin:0 0 4px">Daftar Tugas Saya</h2>
+      <div class="mu">Semua tugas dari kelas yang Anda ikuti</div>
+    </div>
+    <h3>Belum Dikerjakan (${belum.length})</h3>
+    <div class="stack" style="margin-bottom:22px">
+      ${belum.map(x=>`<div class="card click" onclick="S.view='kelas';S.kid=${x.k.id_kelas};S.tab='tugas';S.tid=${x.t.id_tugas};render()">
+        <div class="between">
+          <div>
+            <span class="tag mu" style="margin-bottom:6px">${esc(x.k.nama_kelas)}</span>
+            <div style="font-weight:600;color:var(--tx-strong)">${esc(x.t.judul)}</div>
+            <div class="mu">Tenggat ${fmt(x.t.tenggat)}</div>
+          </div>
+          ${st(x.t,S.uid)}
+        </div>
+      </div>`).join('')||'<div class="card mu">Hore! Tidak ada tugas yang tertunda.</div>'}
+    </div>
+    <h3>Sudah Diserahkan (${selesai.length})</h3>
+    <div class="stack">
+      ${selesai.map(x=>`<div class="card click" onclick="S.view='kelas';S.kid=${x.k.id_kelas};S.tab='tugas';S.tid=${x.t.id_tugas};render()">
+        <div class="between">
+          <div>
+            <span class="tag mu" style="margin-bottom:6px">${esc(x.k.nama_kelas)}</span>
+            <div style="font-weight:600;color:var(--tx-strong)">${esc(x.t.judul)}</div>
+            <div class="mu">Dikumpulkan ${fmt(x.pg.waktu_kumpul)}</div>
+          </div>
+          ${st(x.t,S.uid)}
+        </div>
+      </div>`).join('')||'<div class="card mu">Belum ada tugas yang dikumpulkan.</div>'}
+    </div>
+  </div>`;
+}
+
+/* ==================== KELAS VIEW ==================== */
+function renderSubtabs(){
+  if(!S.auth||S.view!=='kelas'){$('subtabs').innerHTML='';return}
+  const tb=[
+    ['stream','Forum'],
+    ['tugas','Tugas Kelas'],
+    ['materi','Materi'],
+    ['diskusi','Diskusi'],
+    ['anggota','Anggota'],
+    ['nilai','Nilai'],
+    ['laporan','Laporan & Grafik']
+  ];
+  $('subtabs').innerHTML=`<div class="subtabs-wrap"><div class="subtabs">
+    ${tb.map(([a,b])=>`<button class="${S.tab===a?'on':''}" onclick="tab('${a}')">${b}</button>`).join('')}
+  </div></div>`;
+}
 
 function kelasView(){
- const k=K(S.kid),G=S.role==='guru',tb=[['stream','Stream'],['tugas','Tugas'],['materi','Materi'],['diskusi','Diskusi'],['anggota','Anggota'],['nilai','Nilai'],['laporan','Laporan']];
- const body={stream,tugas,materi,diskusi,anggota,nilai,laporan}[S.tab](k,G);
- return `<button class="g" onclick="go('home')">← Semua kelas</button><div class="card" style="margin-top:12px"><div class="cover"></div><h2 style="margin:0">${esc(k.nama_kelas)}</h2><div class="mu">${esc(k.mata_pelajaran)} · ${esc(gU(k.id_guru).nama)}</div><div class="mu">${esc(k.deskripsi)}</div>${G?`<div class="mu" style="margin-top:6px">Kode kelas: <span class="code">${k.kode_kelas}</span></div>`:''}</div>
- <div class="tabs">${tb.map(([a,b])=>`<button class="${S.tab===a?'on':''}" onclick="tab('${a}')">${b}</button>`).join('')}</div>${body}`}
+  const k=K(S.kid),G=S.role==='guru';
+  if(!k)return '<div class="container-narrow card mu">Kelas tidak ditemukan.</div>';
+  const body={stream,tugas,materi,diskusi,anggota,nilai,laporan}[S.tab](k,G);
+  return `<div class="container-narrow">${body}</div>`;
+}
 
-function stream(k){
- const it=[...D.materi.filter(m=>m.id_kelas===k.id_kelas).map(m=>({d:m.tanggal_unggah,h:`📄 Materi baru: <b>${esc(m.judul)}</b>`,f:"S.tab='materi'"})),
- ...D.tugas.filter(t=>t.id_kelas===k.id_kelas).map(t=>({d:t.tenggat,h:`📝 Tugas: <b>${esc(t.judul)}</b> <span class="mu">· tenggat ${fmt(t.tenggat)}</span>`,f:`S.tab='tugas';S.tid=${t.id_tugas}`})),
- ...D.diskusi.filter(t=>t.id_kelas===k.id_kelas).map(t=>({d:t.tanggal_dibuat,h:`💬 Diskusi: <b>${esc(t.topik)}</b>`,f:`S.tab='diskusi';S.did=${t.id_diskusi}`}))].sort((a,b)=>b.d.localeCompare(a.d));
- return `<div class="stack">${it.map(i=>`<div class="card click" onclick="${i.f};render()">${i.h}<div class="mu">${fmt(i.d)}</div></div>`).join('')||'<p class="mu">Belum ada aktivitas.</p>'}</div>`}
-function materi(k){return `<div class="stack">${D.materi.filter(m=>m.id_kelas===k.id_kelas).map(m=>`<div class="card"><b>${esc(m.judul)}</b><div>${esc(m.deskripsi)}</div><div class="mu">📎 ${esc(m.berkas)} · ${fmt(m.tanggal_unggah)}</div></div>`).join('')||'<p class="mu">Belum ada materi.</p>'}</div>`}
-function anggota(k){return `<div class="card scroll"><h3>Guru</h3>${esc(gU(k.id_guru).nama)}<h3 style="margin-top:14px">Pelajar (${mem(k.id_kelas).length} aktif)</h3><table><tr><th>Nama</th><th>Bergabung</th><th>Status</th></tr>${mem(k.id_kelas,1).map(m=>`<tr><td>${esc(pU(m.id_pelajar).nama)}</td><td>${fmt(m.tanggal_bergabung)}</td><td>${tag(m.status,m.status==='aktif'?'ok':'wn')}</td></tr>`).join('')}</table></div>`}
+function stream(k,G){
+  const th=themeOf(k.id_kelas);
+  const it=[
+    ...D.materi.filter(m=>m.id_kelas===k.id_kelas).map(m=>({d:m.tanggal_unggah,ico:'📄',col:th.solid,t:`${esc(gU(k.id_guru).nama)} memposting materi baru: <b>${esc(m.judul)}</b>`,f:"S.tab='materi'"})),
+    ...D.tugas.filter(t=>t.id_kelas===k.id_kelas).map(t=>({d:t.tenggat,ico:'📝',col:'#1a73e8',t:`${esc(gU(k.id_guru).nama)} memposting tugas: <b>${esc(t.judul)}</b>`,sub:`Tenggat ${fmt(t.tenggat)}`,f:`S.tab='tugas';S.tid=${t.id_tugas}`})),
+    ...D.diskusi.filter(d=>d.id_kelas===k.id_kelas).map(d=>({d:d.tanggal_dibuat,ico:'💬',col:'#137333',t:`Forum diskusi: <b>${esc(d.topik)}</b>`,f:`S.tab='diskusi';S.did=${d.id_diskusi}`}))
+  ].sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+
+  const ts=D.tugas.filter(t=>t.id_kelas===k.id_kelas);
+  const pendList=G
+    ? ts.filter(t=>mem(k.id_kelas).some(m=>{const pg=PG(t.id_tugas,m.id_pelajar);return pg&&pg.status==='Submitted'&&!PN(pg)}))
+    : ts.filter(t=>{const pg=PG(t.id_tugas,S.uid);return !pg||pg.status!=='Submitted'});
+
+  return `
+    <div class="hero-banner" style="background:${th.bg}">
+      ${ARTS[th.art]||''}
+      <h1>${esc(k.nama_kelas)}</h1>
+      <div class="hero-sub">${esc(k.mata_pelajaran)} · ${esc(gU(k.id_guru).nama)}</div>
+      <div class="hero-desc">${esc(k.deskripsi)}</div>
+    </div>
+    <div class="stream-layout">
+      <div class="stack">
+        ${G?`<div class="card">
+          <div class="between"><span style="font-weight:600;font-size:13px">Kode kelas</span><button class="g" style="padding:4px 9px;font-size:12px" onclick="copyCode('${k.kode_kelas}')">Salin</button></div>
+          <div class="code-box">${k.kode_kelas}</div>
+        </div>`:''}
+        <div class="card">
+          <div style="font-weight:600;margin-bottom:8px;color:var(--tx-strong)">${G?'Perlu dinilai':'Mendatang'}</div>
+          ${pendList.length
+            ? pendList.map(t=>`<div style="margin-bottom:10px;cursor:pointer" onclick="S.tab='tugas';S.tid=${t.id_tugas};render()">
+                <div style="font-size:13px;color:var(--ac);font-weight:500">${esc(t.judul)}</div>
+                <div class="mu">Tenggat ${fmt(t.tenggat)}</div>
+              </div>`).join('')
+            : `<div class="mu">${G?'Semua pengumpulan sudah dinilai!':'Hore, tidak ada tugas yang belum dikerjakan!'}</div>`}
+          <div style="text-align:right;margin-top:8px"><button class="g" style="border:0;color:var(--ac)" onclick="tab('tugas')">Lihat semua</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card click" style="display:flex;align-items:center;gap:12px" onclick="dForm()">
+          ${avatar(meU().nama)}
+          <span class="mu">Umumkan sesuatu atau mulai diskusi di kelas Anda...</span>
+        </div>
+        ${it.map(i=>`<div class="stream-item" onclick="${i.f};render()">
+          <div class="stream-ico" style="background:${i.col}">${i.ico}</div>
+          <div style="flex:1;min-width:0">
+            <div>${i.t}</div>
+            <div class="mu">${fmt(i.d)}${i.sub?' · '+i.sub:''}</div>
+          </div>
+        </div>`).join('')||'<p class="mu">Belum ada aktivitas di forum.</p>'}
+      </div>
+    </div>`;
+}
 
 function tugas(k,G){
- if(S.tid)return tugasDetail(T(S.tid),k,G);
- return `<div class="stack">${G?'<div><button class="b" onclick="tugasForm()">+ Buat tugas</button></div>':''}${D.tugas.filter(t=>t.id_kelas===k.id_kelas).map(t=>{
-  const ps=D.pengumpulan.filter(p=>p.id_tugas===t.id_tugas&&p.status==='Submitted');
-  return `<div class="card click" onclick="S.tid=${t.id_tugas};render()"><div class="row"><b style="flex:1">${esc(t.judul)}</b>${G?tag(ps.length+'/'+mem(k.id_kelas).length+' dikumpulkan · '+ps.filter(PN).length+' dinilai'):st(t,S.uid)}</div><div class="mu">Tenggat ${fmt(t.tenggat)} · maks ${t.nilai_maksimal}</div></div>`}).join('')||'<p class="mu">Belum ada tugas.</p>'}</div>`}
+  if(S.tid){
+    const found=T(S.tid);
+    if(found)return tugasDetail(found,k,G);
+    S.tid=null;
+  }
+  const ts=D.tugas.filter(t=>t.id_kelas===k.id_kelas);
+  return `<div class="stack">
+    <div class="between">
+      <h2 style="margin:0">Tugas Kelas</h2>
+      ${G?'<button class="b pill" onclick="tugasForm()">+ Buat tugas</button>':''}
+    </div>
+    ${ts.map(t=>{
+      const ms=mem(k.id_kelas).map(m=>PG(t.id_tugas,m.id_pelajar));
+      const sb=ms.filter(g=>g&&g.status==='Submitted');
+      const pn=PN(PG(t.id_tugas,S.uid));
+      return `<div class="card click" onclick="S.tid=${t.id_tugas};render()">
+        <div class="row" style="align-items:flex-start">
+          <div class="stream-ico" style="background:#1a73e8">📝</div>
+          <div style="flex:1;min-width:0">
+            <div class="between">
+              <b style="font-size:15px;color:var(--tx-strong)">${esc(t.judul)}</b>
+              ${G?'':st(t,S.uid)}
+            </div>
+            <div class="mu" style="margin-top:2px">Tenggat ${fmt(t.tenggat)} · Nilai maksimal ${t.nilai_maksimal}</div>
+            ${G?`<div class="row" style="margin-top:10px">
+              ${tag(sb.length+'/'+ms.length+' diserahkan','ok')}
+              ${tag((ms.length-sb.length)+' belum diserahkan','wn')}
+              ${tag(sb.filter(g=>late(g,t)).length+' terlambat','err')}
+              ${tag(sb.filter(g=>!PN(g)).length+' perlu dinilai')}
+            </div>`:(pn?`<div class="mu" style="margin-top:8px;padding:8px 12px;background:var(--bg-soft);border-radius:6px">💬 Umpan balik guru: <b>${esc(pn.umpan_balik)}</b></div>`:'')}
+          </div>
+        </div>
+      </div>`;
+    }).join('')||'<div class="card mu">Belum ada tugas di kelas ini.</div>'}
+  </div>`;
+}
+
 function tugasDetail(t,k,G){
- let h=`<button class="g" onclick="S.tid=null;render()">← Daftar tugas</button><div class="card" style="margin-top:12px"><h3>${esc(t.judul)}</h3><div class="mu">Tenggat ${fmt(t.tenggat)} · nilai maksimal ${t.nilai_maksimal}</div><p>${esc(t.instruksi)}</p>${G?`<button class="g" onclick="delT(${t.id_tugas})">🗑 Hapus tugas</button>`:''}</div>`;
- if(G)return h+`<div class="card scroll" style="margin-top:12px"><table><tr><th>Pelajar</th><th>Pengumpulan</th><th>Nilai</th><th>Umpan balik</th><th></th></tr>${mem(k.id_kelas).map((m,i)=>{const pg=PG(t.id_tugas,m.id_pelajar),pn=PN(pg),sub=pg&&pg.status==='Submitted';
-  return `<tr><td>${esc(pU(m.id_pelajar).nama)}<br>${st(t,m.id_pelajar)}</td><td>${sub?`📎 ${esc(pg.berkas)}<div class="mu">${fmt(pg.waktu_kumpul)}</div>`:'-'}</td>${sub?`<td style="width:90px"><input id="n${i}" type="number" min="0" max="100" value="${pn?pn.nilai:''}"></td><td><input id="u${i}" value="${esc(pn?pn.umpan_balik:'')}"></td><td><button class="b" onclick="saveN(${t.id_tugas},${m.id_pelajar},${i})">Simpan</button></td>`:'<td></td><td></td><td></td>'}</tr>`}).join('')}</table></div>`;
- const pg=PG(t.id_tugas,S.uid),pn=PN(pg);
- return h+`<div class="card" style="margin-top:12px"><div class="row"><b style="flex:1">Pekerjaan Anda</b>${st(t,S.uid)}</div>${pg&&pg.status==='Submitted'?`<p>📎 ${esc(pg.berkas)} <span class="mu">· ${fmt(pg.waktu_kumpul)}</span></p>`:''}${pn?`<p><b>Nilai ${pn.nilai}</b> · ${esc(pn.umpan_balik)}</p>`:`<label>Nama berkas jawaban</label><input id="bk" placeholder="contoh: jawaban.pdf"><div style="margin-top:8px"><button class="b" onclick="kumpul(${t.id_tugas})">Kumpulkan</button></div>`}</div>`}
-function saveN(tid,pid,i){const pg=PG(tid,pid),v=$('n'+i).value;if(v===''||+v<0||+v>100)return toast('Nilai harus 0–100');
- const pn=PN(pg),u=$('u'+i).value;if(pn){pn.nilai=+v;pn.umpan_balik=u;pn.tanggal_penilaian=NOW}else D.penilaian.push({id_penilaian:nx('penilaian'),id_pengumpulan:pg.id_pengumpulan,id_guru:S.uid,nilai:+v,umpan_balik:u,tanggal_penilaian:NOW});toast('Penilaian tersimpan');render()}
-function kumpul(tid){const f=$('bk').value.trim();if(!f)return toast('Isi nama berkas dahulu');const pg=PG(tid,S.uid);
- if(pg){pg.berkas=f;pg.waktu_kumpul=NOW;pg.status='Submitted'}else D.pengumpulan.push({id_pengumpulan:nx('pengumpulan'),id_tugas:tid,id_pelajar:S.uid,berkas:f,waktu_kumpul:NOW,status:'Submitted'});toast('Tugas dikumpulkan');render()}
-function tugasForm(){openM(`<h3>Buat tugas</h3><label>Judul</label><input id="f1"><label>Instruksi</label><textarea id="f2" rows="3"></textarea><label>Tenggat</label><input id="f3" type="datetime-local" value="2026-12-20T23:59"><div class="row" style="margin-top:14px"><button class="b" onclick="addT()">Publikasikan</button><button class="g" onclick="closeM()">Batal</button></div>`)}
-function addT(){const j=$('f1').value.trim();if(!j)return toast('Judul wajib diisi');D.tugas.push({id_tugas:nx('tugas'),id_kelas:S.kid,judul:j,instruksi:$('f2').value,tenggat:$('f3').value.replace('T',' ')+':00',nilai_maksimal:100});closeM();toast('Tugas dipublikasikan');render()}
+  let h=`<button class="g" onclick="S.tid=null;render()" style="margin-bottom:14px">← Kembali ke Tugas Kelas</button>
+    <div class="card">
+      <div class="between">
+        <div>
+          <h2 style="margin:0 0 4px">${esc(t.judul)}</h2>
+          <div class="mu">Tenggat ${fmt(t.tenggat)} · ${t.nilai_maksimal} poin</div>
+        </div>
+        ${G?`<button class="danger" onclick="delT(${t.id_tugas})">🗑 Hapus tugas</button>`:''}
+      </div>
+      <div style="border-top:1px solid var(--bd);margin:14px 0;padding-top:14px">${esc(t.instruksi)}</div>
+    </div>`;
+
+  if(G){
+    return h+`<div class="card scroll" style="margin-top:14px">
+      <h3>Daftar Pengumpulan Pelajar</h3>
+      <table>
+        <tr><th>Pelajar</th><th>Lampiran</th><th>Nilai (0–100)</th><th>Umpan balik</th><th>Aksi</th></tr>
+        ${mem(k.id_kelas).map((m,i)=>{
+          const pg=PG(t.id_tugas,m.id_pelajar),pn=PN(pg),sub=pg&&pg.status==='Submitted';
+          return `<tr>
+            <td><div style="display:flex;align-items:center;gap:10px">${avatar(pU(m.id_pelajar).nama,'sm')}<div><b>${esc(pU(m.id_pelajar).nama)}</b><div>${st(t,m.id_pelajar)}</div></div></div></td>
+            <td>${sub?`📎 ${esc(pg.berkas)}<div class="mu">${fmt(pg.waktu_kumpul)}</div>`:'<span class="mu">-</span>'}</td>
+            ${sub
+              ? `<td style="width:105px"><input id="n${i}" type="number" min="0" max="100" value="${pn?pn.nilai:''}"></td>
+                 <td><input id="u${i}" value="${esc(pn?pn.umpan_balik:'')}" placeholder="Tulis umpan balik..."></td>
+                 <td><button class="b" onclick="saveN(${t.id_tugas},${m.id_pelajar},${i})">Simpan</button></td>`
+              : '<td colspan="3" class="mu">Belum mengumpulkan</td>'}
+          </tr>`;
+        }).join('')}
+      </table>
+    </div>`;
+  }
+
+  const pg=PG(t.id_tugas,S.uid),pn=PN(pg);
+  return h+`<div class="card" style="margin-top:14px">
+    <div class="between">
+      <h3 style="margin:0">Tugas Anda</h3>
+      ${st(t,S.uid)}
+    </div>
+    ${pg&&pg.status==='Submitted'?`<div style="margin:12px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:6px">📎 <b>${esc(pg.berkas)}</b> <span class="mu">· Diserahkan ${fmt(pg.waktu_kumpul)}</span></div>`:''}
+    ${pn
+      ? `<div style="margin-top:10px;padding:12px;background:var(--ok-soft);border-radius:6px;color:var(--ok)"><b>Nilai: ${pn.nilai} / ${t.nilai_maksimal}</b><div style="color:var(--tx);margin-top:4px">Umpan balik: ${esc(pn.umpan_balik)}</div></div>`
+      : `<label>Nama berkas jawaban</label>
+         <input id="bk" placeholder="contoh: jawaban_tugas.pdf">
+         <div style="margin-top:10px"><button class="b" onclick="kumpul(${t.id_tugas})">Serahkan Tugas</button></div>`}
+  </div>`;
+}
+
+function materi(k,G){
+  const list=D.materi.filter(m=>m.id_kelas===k.id_kelas).sort((a,b)=>String(b.tanggal_unggah).localeCompare(String(a.tanggal_unggah)));
+  return `<div class="stack">
+    <div class="between">
+      <h2 style="margin:0">Materi Pembelajaran</h2>
+      ${G?'<button class="b pill" onclick="materiForm()">+ Unggah materi</button>':''}
+    </div>
+    ${list.map(m=>`<div class="card">
+      <div class="row" style="align-items:flex-start">
+        <div class="stream-ico" style="background:${themeOf(k.id_kelas).solid}">📄</div>
+        <div style="flex:1;min-width:0">
+          <div class="between">
+            <b style="font-size:15px;color:var(--tx-strong)">${esc(m.judul)}</b>
+            ${G?`<button class="danger" style="padding:5px 10px" onclick="delM(${m.id_materi})">Hapus</button>`:''}
+          </div>
+          <div style="margin:4px 0 8px">${esc(m.deskripsi)}</div>
+          <div class="row"><span class="tag mu">📎 ${esc(m.berkas)}</span><span class="mu">Diunggah ${fmt(m.tanggal_unggah)}</span></div>
+        </div>
+      </div>
+    </div>`).join('')||'<div class="card mu">Belum ada materi.</div>'}
+  </div>`;
+}
 
 function diskusi(k){
- if(S.did){const d=D.diskusi.find(x=>x.id_diskusi===S.did);return `<button class="g" onclick="S.did=null;render()">← Semua diskusi</button><div class="card" style="margin-top:12px"><h3>${esc(d.topik)}</h3><div class="mu">${fmt(d.tanggal_dibuat)}</div></div><div class="stack" style="margin-top:12px">${D.komentar.filter(c=>c.id_diskusi===d.id_diskusi).map(c=>{const u=U(c.id_pengguna);return `<div class="card"><b>${esc(u.nama)}</b> ${tag(u.peran)}<div>${esc(c.isi)}</div><div class="mu">${fmt(c.waktu_kirim)}</div></div>`}).join('')}<div class="card"><textarea id="ki" rows="2" placeholder="Tulis komentar..."></textarea><div style="margin-top:8px"><button class="b" onclick="addK(${d.id_diskusi})">Kirim</button></div></div></div>`}
- return `<div class="stack"><div><button class="b" onclick="dForm()">+ Topik diskusi</button></div>${D.diskusi.filter(d=>d.id_kelas===k.id_kelas).map(d=>`<div class="card click" onclick="S.did=${d.id_diskusi};render()"><b>${esc(d.topik)}</b><div class="mu">${fmt(d.tanggal_dibuat)} · ${D.komentar.filter(c=>c.id_diskusi===d.id_diskusi).length} komentar</div></div>`).join('')||'<p class="mu">Belum ada diskusi.</p>'}</div>`}
-function addK(d){const v=$('ki').value.trim();if(!v)return toast('Komentar kosong');D.komentar.push({id_komentar:nx('komentar'),id_diskusi:d,id_pengguna:meU().id_pengguna,isi:v,waktu_kirim:NOW});render()}
-function dForm(){openM(`<h3>Topik diskusi baru</h3><label>Topik</label><input id="f1"><div class="row" style="margin-top:14px"><button class="b" onclick="addD()">Buat</button><button class="g" onclick="closeM()">Batal</button></div>`)}
-function addD(){const v=$('f1').value.trim();if(!v)return toast('Topik wajib diisi');D.diskusi.push({id_diskusi:nx('diskusi'),id_kelas:S.kid,topik:v,tanggal_dibuat:NOW});closeM();render()}
+  if(S.did){
+    const d=D.diskusi.find(x=>x.id_diskusi===S.did);
+    if(!d){S.did=null;return diskusi(k)}
+    const ks=D.komentar.filter(c=>c.id_diskusi===d.id_diskusi);
+    return `<button class="g" onclick="S.did=null;render()" style="margin-bottom:14px">← Semua topik diskusi</button>
+      <div class="card">
+        <h2 style="margin:0 0 4px">${esc(d.topik)}</h2>
+        <div class="mu">Dibuat ${fmt(d.tanggal_dibuat)} · ${ks.length} komentar</div>
+      </div>
+      <div class="stack" style="margin-top:14px">
+        ${ks.map(c=>{
+          const u=U(c.id_pengguna);
+          return `<div class="card" style="display:flex;gap:12px;align-items:flex-start">
+            ${avatar(u.nama)}
+            <div style="flex:1">
+              <div class="row"><b>${esc(u.nama)}</b> ${tag(RN[u.peran]||u.peran,u.peran==='guru'?'ok':'mu')} <span class="mu">${fmt(c.waktu_kirim)}</span></div>
+              <div style="margin-top:4px">${esc(c.isi)}</div>
+            </div>
+          </div>`;
+        }).join('')}
+        <div class="card">
+          <label style="margin-top:0">Tambahkan komentar kelas</label>
+          <textarea id="ki" rows="2" placeholder="Tulis balasan Anda..."></textarea>
+          <div style="margin-top:10px"><button class="b" onclick="addK(${d.id_diskusi})">Kirim komentar</button></div>
+        </div>
+      </div>`;
+  }
+  const ds=D.diskusi.filter(d=>d.id_kelas===k.id_kelas);
+  return `<div class="stack">
+    <div class="between">
+      <h2 style="margin:0">Forum Diskusi</h2>
+      <button class="b pill" onclick="dForm()">+ Topik diskusi</button>
+    </div>
+    ${ds.map(d=>`<div class="card click" onclick="S.did=${d.id_diskusi};render()">
+      <div class="row">
+        <div class="stream-ico" style="background:#137333">💬</div>
+        <div style="flex:1">
+          <b style="color:var(--tx-strong)">${esc(d.topik)}</b>
+          <div class="mu">${fmt(d.tanggal_dibuat)} · ${D.komentar.filter(c=>c.id_diskusi===d.id_diskusi).length} komentar</div>
+        </div>
+      </div>
+    </div>`).join('')||'<div class="card mu">Belum ada topik diskusi.</div>'}
+  </div>`;
+}
 
-function nilaiG(k,G){
- const ts=D.tugas.filter(t=>t.id_kelas===k.id_kelas),ps=G?mem(k.id_kelas).map(m=>m.id_pelajar):[S.uid];
- return `<div class="card scroll"><table><tr><th>Pelajar</th>${ts.map(t=>`<th>${esc(t.judul)}</th>`).join('')}<th>Rata-rata</th></tr>${ps.map(p=>{const v=ts.map(t=>{const n=PN(PG(t.id_tugas,p));return n?n.nilai:null}),a=v.filter(x=>x!==null);
-  return `<tr><td>${esc(pU(p).nama)}</td>${v.map(x=>`<td>${x??'-'}</td>`).join('')}<td><b>${a.length?(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1):'-'}</b></td></tr>`}).join('')}</table></div>`}
+function anggotaRows(kid,q=''){
+  const ql=q.toLowerCase();
+  const list=mem(kid,1).filter(m=>{
+    const p=pU(m.id_pelajar);
+    return !ql||p.nama.toLowerCase().includes(ql)||p.email.toLowerCase().includes(ql);
+  });
+  return list.map(m=>{
+    const p=pU(m.id_pelajar);
+    return `<div class="person-row">
+      ${avatar(p.nama)}
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:500;color:var(--tx-strong)">${esc(p.nama)}</div>
+        <div class="mu">${esc(p.email)} · Bergabung ${fmt(m.tanggal_bergabung)}</div>
+      </div>
+      ${tag(m.status,m.status==='aktif'?'ok':'wn')}
+    </div>`;
+  }).join('')||'<p class="mu" style="padding:12px 0">Tidak ada siswa yang cocok dengan pencarian.</p>';
+}
+function filterStudents(val){
+  const box=$('studentList');
+  if(box)box.innerHTML=anggotaRows(S.kid,val);
+}
+function anggota(k,G){
+  const me=!G&&mem(k.id_kelas).some(m=>m.id_pelajar===S.uid);
+  const g=gU(k.id_guru);
+  return `<div class="card">
+    <div class="people-head" style="margin-top:0"><h2>Pengajar</h2></div>
+    <div class="person-row">
+      ${avatar(g.nama)}
+      <div><div style="font-weight:500;color:var(--tx-strong)">${esc(g.nama)}</div><div class="mu">${esc(g.email)}</div></div>
+    </div>
 
-function kelasForm(){openM(`<h3>Buat kelas</h3><label>Nama kelas</label><input id="f1"><label>Mata pelajaran</label><input id="f2"><label>Deskripsi</label><input id="f3"><div class="row" style="margin-top:14px"><button class="b" onclick="addKelas()">Buat</button><button class="g" onclick="closeM()">Batal</button></div>`)}
-function addKelas(){const n=$('f1').value.trim(),m=$('f2').value.trim();if(!n||!m)return toast('Nama kelas & mata pelajaran wajib');const c=Math.random().toString(36).slice(2,9).toUpperCase().padEnd(7,'X');
- D.kelas.push({id_kelas:nx('kelas'),id_guru:S.uid,nama_kelas:n,mata_pelajaran:m,kode_kelas:c,deskripsi:$('f3').value});closeM();toast('Kelas dibuat, kode: '+c);render()}
-function joinForm(){openM(`<h3>Gabung kelas</h3><label>Kode kelas</label><input id="f1" placeholder="contoh: INF10B3"><div class="row" style="margin-top:14px"><button class="b" onclick="joinK()">Gabung</button><button class="g" onclick="closeM()">Batal</button></div>`)}
-function joinK(){const c=D.kelas.find(k=>k.kode_kelas===$('f1').value.trim().toUpperCase());if(!c)return toast('Kode kelas tidak ditemukan');
- const m=D.keanggotaan_kelas.find(x=>x.id_kelas===c.id_kelas&&x.id_pelajar===S.uid);if(m&&m.status==='aktif')return toast('Anda sudah tergabung');
- if(m)m.status='aktif';else D.keanggotaan_kelas.push({id_kelas:c.id_kelas,id_pelajar:S.uid,tanggal_bergabung:NOW.slice(0,10),status:'aktif'});closeM();toast('Bergabung ke '+c.nama_kelas);render()}
+    <div class="people-head">
+      <h2>Siswa</h2>
+      <div class="row">
+        <div class="search-box"><span>🔍</span><input oninput="filterStudents(this.value)" placeholder="Cari siswa..."></div>
+        <span class="mu">${mem(k.id_kelas).length} aktif</span>
+      </div>
+    </div>
+    <div id="studentList">${anggotaRows(k.id_kelas)}</div>
+    ${me?`<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)"><button class="btn-logout" onclick="keluarK(${k.id_kelas})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Keluar dari kelas</span></button></div>`:''}
+  </div>`;
+}
 
-const PER=[['Agustus 2026',8],['September 2026',9],['Oktober 2026',10]];
-function materi(k,G){return `<div class="stack">${G?'<div><button class="b" onclick="materiForm()">+ Unggah materi</button></div>':''}${D.materi.filter(m=>m.id_kelas===k.id_kelas).sort((a,b)=>b.tanggal_unggah.localeCompare(a.tanggal_unggah)).map(m=>`<div class="card"><div class="row"><b style="flex:1">${esc(m.judul)}</b>${G?`<button class="g" onclick="delM(${m.id_materi})">Hapus</button>`:''}</div><div>${esc(m.deskripsi)}</div><div class="mu">📎 ${esc(m.berkas)} · ${fmt(m.tanggal_unggah)}</div></div>`).join('')||'<p class="mu">Belum ada materi.</p>'}</div>`}
-function materiForm(){openM(`<h3>Unggah materi</h3><label>Judul</label><input id="f1"><label>Deskripsi</label><input id="f2"><label>Nama berkas</label><input id="f3" placeholder="contoh: bab3.pdf"><div class="row" style="margin-top:14px"><button class="b" onclick="addM()">Unggah</button><button class="g" onclick="closeM()">Batal</button></div>`)}
-function addM(){const j=$('f1').value.trim(),b=$('f3').value.trim();if(!j||!b)return toast('Judul & berkas wajib');D.materi.push({id_materi:nx('materi'),id_kelas:S.kid,judul:j,deskripsi:$('f2').value,berkas:b,tanggal_unggah:NOW});closeM();toast('Materi diunggah');render()}
-function delM(i){D.materi=D.materi.filter(m=>m.id_materi!==i);render()}
-function delT(i){const gs=D.pengumpulan.filter(p=>p.id_tugas===i).map(p=>p.id_pengumpulan);D.penilaian=D.penilaian.filter(n=>!gs.includes(n.id_pengumpulan));D.pengumpulan=D.pengumpulan.filter(p=>p.id_tugas!==i);D.tugas=D.tugas.filter(t=>t.id_tugas!==i);S.tid=null;toast('Tugas dihapus beserta pengumpulan & nilainya');render()}
-function anggota(k,G){const me=!G&&mem(k.id_kelas).some(m=>m.id_pelajar===S.uid);return `<div class="card scroll"><h3>Guru</h3>${esc(gU(k.id_guru).nama)} <span class="mu">· ${esc(gU(k.id_guru).email)}</span><h3 style="margin-top:14px">Pelajar (${mem(k.id_kelas).length} aktif)</h3><table><tr><th>Nama</th><th>Email</th><th>Bergabung</th><th>Status</th></tr>${mem(k.id_kelas,1).map(m=>`<tr><td>${esc(pU(m.id_pelajar).nama)}</td><td class="mu">${esc(pU(m.id_pelajar).email)}</td><td>${fmt(m.tanggal_bergabung)}</td><td>${tag(m.status,m.status==='aktif'?'ok':'wn')}</td></tr>`).join('')}</table>${me?`<div style="margin-top:12px"><button class="g" onclick="keluarK(${k.id_kelas})">Keluar dari kelas</button></div>`:''}</div>`}
-function keluarK(i){D.keanggotaan_kelas.find(m=>m.id_kelas===i&&m.id_pelajar===S.uid).status='keluar';toast('Anda keluar dari kelas');go('home')}
-function laporan(k,G){const ps=G?mem(k.id_kelas,1).map(m=>m.id_pelajar):[S.uid],ls=D.laporan_perkembangan.filter(l=>ps.includes(l.id_pelajar)).sort((a,b)=>a.tanggal_dibuat.localeCompare(b.tanggal_dibuat)||a.id_pelajar-b.id_pelajar);
-return `<div class="stack">${G?`<div class="row"><select id="per">${PER.map(p=>`<option>${p[0]}</option>`).join('')}</select><button class="b" onclick="genL(${k.id_kelas})">Buat laporan periode</button></div>`:''}<div class="card scroll"><table><tr><th>Pelajar</th><th>Periode</th><th>Rata-rata</th><th>Aktivitas</th><th>Guru</th><th>Dibuat</th></tr>${ls.map(l=>`<tr><td>${esc(pU(l.id_pelajar).nama)}</td><td>${l.periode}</td><td><b>${l.rekap_nilai}</b></td><td>${esc(l.rekap_aktivitas)}</td><td>${esc(gU(l.id_guru).nama)}</td><td>${fmt(l.tanggal_dibuat)}</td></tr>`).join('')||'<tr><td colspan="6" class="mu">Belum ada laporan.</td></tr>'}</table></div></div>`}
-function genL(kid){const p=$('per').value,mo=PER.find(x=>x[0]===p)[1],k=K(kid),ts=D.tugas.filter(t=>t.id_kelas===kid);let n=0;
- mem(kid).forEach(m=>{const gs=ts.map(t=>PG(t.id_tugas,m.id_pelajar)).filter(g=>g&&g.status==='Submitted'&&+g.waktu_kumpul.slice(5,7)===mo),ns=gs.map(PN).filter(Boolean);if(!ns.length)return;
- const r={id_laporan:0,id_pelajar:m.id_pelajar,id_guru:k.id_guru,periode:p,rekap_nilai:Math.round(ns.reduce((a,x)=>a+x.nilai,0)/ns.length*100)/100,rekap_aktivitas:gs.length+' tugas dikumpulkan, '+gs.filter(g=>!late(g,T(g.id_tugas))).length+' tepat waktu',tanggal_dibuat:NOW.slice(0,10)};
- const ex=D.laporan_perkembangan.find(l=>l.id_pelajar===r.id_pelajar&&l.periode===p&&l.id_guru===r.id_guru);if(ex)Object.assign(ex,r,{id_laporan:ex.id_laporan});else{r.id_laporan=nx('laporan_perkembangan');D.laporan_perkembangan.push(r)}n++});
- toast(n+' laporan dibuat');render()}
+function nilai(k,G){
+  const ts=D.tugas.filter(t=>t.id_kelas===k.id_kelas);
+  if(G){
+    const ps=mem(k.id_kelas).map(m=>m.id_pelajar);
+    const barData=ps.map(p=>{
+      const v=ts.map(t=>{const n=PN(PG(t.id_tugas,p));return n?n.nilai:null}).filter(x=>x!==null);
+      const avg=v.length?+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):0;
+      return{label:pU(p).nama.split(' ')[0],val:avg};
+    });
+    const avgPerTugas=ts.map(t=>{
+      const ns=ps.map(p=>PN(PG(t.id_tugas,p))).filter(Boolean).map(n=>n.nilai);
+      const avg=ns.length?+(ns.reduce((a,b)=>a+b,0)/ns.length).toFixed(1):0;
+      return{label:t.judul,val:avg,color:'#1a73e8'};
+    });
+    return `<div class="stack">
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">Rata-rata Nilai per Pelajar</div>
+          <div class="chart-sub">Perbandingan nilai akhir tiap siswa dengan KKM 75</div>
+          ${svgBarChart(barData,{kkm:75})}
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Rata-rata Nilai per Tugas</div>
+          <div class="chart-sub">Tingkat ketuntasan kelas pada masing-masing tugas</div>
+          ${svgBarChart(avgPerTugas,{kkm:75})}
+        </div>
+      </div>
+      <div class="card scroll">
+        <h3>Buku Nilai Kelas</h3>
+        <table>
+          <tr><th>Pelajar</th>${ts.map(t=>`<th>${esc(t.judul)}</th>`).join('')}<th>Rata-rata</th></tr>
+          ${ps.map(p=>{
+            const v=ts.map(t=>{const n=PN(PG(t.id_tugas,p));return n?n.nilai:null});
+            const a=v.filter(x=>x!==null);
+            return `<tr><td><b>${esc(pU(p).nama)}</b></td>${v.map(x=>`<td>${x??'-'}</td>`).join('')}<td><b>${a.length?(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1):'-'}</b></td></tr>`;
+          }).join('')}
+        </table>
+      </div>
+    </div>`;
+  }
 
-const sc=a=>`<div class="stats">${a.map(([n,l])=>`<div class="card"><b>${n}</b><span class="mu">${l}</span></div>`).join('')}</div>`;
-const rowsOf=p=>D.keanggotaan_kelas.filter(m=>m.id_pelajar===p&&m.status==='aktif').flatMap(m=>D.tugas.filter(t=>t.id_kelas===m.id_kelas).map(t=>{const pg=PG(t.id_tugas,p);return{t,k:K(t.id_kelas),pg,pn:PN(pg),sub:!!pg&&pg.status==='Submitted'}}));
-const sum=p=>{const r=rowsOf(p);return{tot:r.length,belum:r.filter(x=>!x.sub).length,tel:r.filter(x=>x.sub&&late(x.pg,x.t)).length,tunggu:r.filter(x=>x.sub&&!x.pn).length,nilai:r.filter(x=>x.pn).length}};
-function gSum(ks){let b=0,l=0,w=0;ks.forEach(k=>D.tugas.filter(t=>t.id_kelas===k.id_kelas).forEach(t=>mem(k.id_kelas).forEach(m=>{const g=PG(t.id_tugas,m.id_pelajar);if(!g||g.status!=='Submitted')b++;else{if(late(g,t))l++;if(!PN(g))w++}})));return{b,l,w}}
-function st(t,p){const pg=PG(t.id_tugas,p),pn=PN(pg);
- if(!pg||pg.status!=='Submitted')return tag('Belum dikerjakan','wn')+(t.tenggat<NOW?' '+tag('Lewat tenggat','wn'):'');
- return (late(pg,t)?tag('Terlambat','wn')+' ':'')+(pn?tag('Nilai '+pn.nilai,'ok'):tag('Menunggu penilaian'))}
-function home(){const G=S.role==='guru',ks=myK();let stats;
- if(G){const g=gSum(ks),sw=new Set(D.keanggotaan_kelas.filter(m=>ks.some(k=>k.id_kelas===m.id_kelas)&&m.status==='aktif').map(m=>m.id_pelajar)).size;
-  stats=sc([[ks.length,'Kelas'],[sw,'Pelajar aktif'],[D.tugas.filter(t=>ks.some(k=>k.id_kelas===t.id_kelas)).length,'Tugas'],[g.w,'Belum dinilai'],[g.b,'Belum dikerjakan'],[g.l,'Terlambat']])}
- else{const s=sum(S.uid),n=D.penilaian.filter(x=>D.pengumpulan.find(g=>g.id_pengumpulan===x.id_pengumpulan).id_pelajar===S.uid).map(x=>x.nilai);
-  stats=sc([[ks.length,'Kelas aktif'],[s.tot,'Total tugas'],[n.length?(n.reduce((a,b)=>a+b,0)/n.length).toFixed(1):'-','Rata-rata nilai'],[s.nilai,'Sudah dinilai'],[s.tunggu,'Menunggu nilai'],[s.belum,'Belum dikerjakan'],[s.tel,'Terlambat']])}
- return `<div class="row"><h2 style="flex:1">${G?'Kelas yang saya ampu':'Kelas saya'}</h2><button class="b" onclick="${G?'kelasForm()':'joinForm()'}">${G?'+ Buat kelas':'+ Gabung kelas'}</button></div>${stats}
- <div class="grid">${ks.map(k=>`<div class="card click" onclick="go('kelas',${k.id_kelas})"><div class="cover"></div><h3>${esc(k.nama_kelas)}</h3><div class="mu">${esc(k.mata_pelajaran)} · ${esc(gU(k.id_guru).nama)}</div><div class="mu" style="margin-top:6px">${mem(k.id_kelas).length} pelajar · ${D.tugas.filter(t=>t.id_kelas===k.id_kelas).length} tugas · ${D.materi.filter(t=>t.id_kelas===k.id_kelas).length} materi</div></div>`).join('')||'<p class="mu">Belum ada kelas.</p>'}</div>`}
-function tugas(k,G){if(S.tid)return tugasDetail(T(S.tid),k,G);
- return `<div class="stack">${G?'<div><button class="b" onclick="tugasForm()">+ Buat tugas</button></div>':''}${D.tugas.filter(t=>t.id_kelas===k.id_kelas).map(t=>{
-  const ms=mem(k.id_kelas).map(m=>PG(t.id_tugas,m.id_pelajar)),sb=ms.filter(g=>g&&g.status==='Submitted'),pn=PN(PG(t.id_tugas,S.uid));
-  return `<div class="card click" onclick="S.tid=${t.id_tugas};render()"><div class="row"><b style="flex:1">${esc(t.judul)}</b>${G?'':st(t,S.uid)}</div><div class="mu">Tenggat ${fmt(t.tenggat)} · maks ${t.nilai_maksimal}</div>${G?`<div class="row" style="margin-top:6px">${tag(sb.length+'/'+ms.length+' dikumpulkan','ok')}${tag((ms.length-sb.length)+' belum dikerjakan','wn')}${tag(sb.filter(g=>late(g,t)).length+' terlambat','wn')}${tag(sb.filter(g=>!PN(g)).length+' belum dinilai')}</div>`:(pn?`<div class="mu" style="margin-top:6px">💬 Guru: ${esc(pn.umpan_balik)}</div>`:'')}</div>`}).join('')||'<p class="mu">Belum ada tugas.</p>'}</div>`}
-function nilai(k,G){if(G)return nilaiG(k,G);
- return `<div class="card scroll"><table><tr><th>Tugas</th><th>Status</th><th>Nilai</th><th>Umpan balik guru</th></tr>${D.tugas.filter(t=>t.id_kelas===k.id_kelas).map(t=>{const n=PN(PG(t.id_tugas,S.uid));return `<tr><td>${esc(t.judul)}</td><td>${st(t,S.uid)}</td><td><b>${n?n.nilai:'-'}</b></td><td>${n?esc(n.umpan_balik):'-'}</td></tr>`}).join('')}</table></div>`}
-function wali(){const w=D.wali_pelajar.find(x=>x.id_wali_pelajar===S.uid);
- return `<h2>Pemantauan pelajar</h2><p class="mu">${esc(wU(S.uid).nama)} · ${esc(w.no_telepon)} · akses hanya-lihat: tidak dapat mengumpulkan, menilai, atau berdiskusi.</p><div class="stack">${kids().map(p=>{const s=sum(p),r=rowsOf(p),ls=D.laporan_perkembangan.filter(l=>l.id_pelajar===p),
-  cl=D.keanggotaan_kelas.filter(m=>m.id_pelajar===p).map(m=>{const k=K(m.id_kelas);return esc(k.nama_kelas)+' ('+esc(gU(k.id_guru).nama)+')'+(m.status==='keluar'?' – sudah keluar':'')}).join(' · '),
-  n=r.filter(x=>x.pn).map(x=>x.pn.nilai);
-  return `<div class="card"><h3>${esc(pU(p).nama)}</h3><div class="mu">${esc(pU(p).email)}</div><div class="mu">Kelas: ${cl}</div><div style="margin-top:12px">${sc([[s.tot,'Total tugas'],[n.length?(n.reduce((a,b)=>a+b,0)/n.length).toFixed(1):'-','Rata-rata nilai'],[s.nilai,'Sudah dinilai'],[s.tunggu,'Menunggu nilai'],[s.belum,'Belum dikerjakan'],[s.tel,'Terlambat']])}</div>
-  <h3>Tugas & umpan balik guru</h3><div class="scroll"><table><tr><th>Kelas</th><th>Tugas</th><th>Tenggat</th><th>Status</th><th>Umpan balik</th></tr>${r.map(x=>`<tr><td>${esc(x.k.nama_kelas)}</td><td>${esc(x.t.judul)}</td><td>${fmt(x.t.tenggat)}</td><td>${st(x.t,p)}</td><td>${x.pn?esc(x.pn.umpan_balik):'-'}</td></tr>`).join('')}</table></div>
-  <h3 style="margin-top:12px">Laporan perkembangan</h3><div class="scroll"><table><tr><th>Periode</th><th>Rata-rata</th><th>Aktivitas</th><th>Dibuat</th></tr>${ls.map(l=>`<tr><td>${l.periode}</td><td><b>${l.rekap_nilai}</b></td><td>${esc(l.rekap_aktivitas)}</td><td>${fmt(l.tanggal_dibuat)}</td></tr>`).join('')||'<tr><td colspan="4" class="mu">Belum ada laporan.</td></tr>'}</table></div></div>`}).join('')}</div>`}
-let LR='guru';S.auth=false;
-const em=(r,i)=>(r==='guru'?gU(i):r==='pelajar'?pU(i):wU(i)).email;
-function masuk(r,i){closeM();S={role:r,uid:i,view:'home',kid:null,tab:'stream',tid:null,did:null,auth:true};render()}
-function logout(){closeM();S={role:'guru',uid:null,view:'home',kid:null,tab:'stream',tid:null,did:null,auth:false};LR='guru';render();toast('Anda telah keluar')}
-function loginV(){return `<div class="card" style="max-width:480px;margin:32px auto"><h2 style="margin-top:0">📚 Masuk ke Classroom</h2><p class="mu">Pilih peran, lalu pilih akun Anda. Setelah masuk, peran dan akun tidak bisa diganti; tekan <b>Keluar</b> untuk masuk sebagai akun lain.</p><div class="roles" style="display:inline-flex">${Object.keys(RN).map(r=>`<button class="${LR===r?'on':''}" onclick="LR='${r}';render()">${RN[r]}</button>`).join('')}</div><div class="stack" style="margin-top:14px">${ids[LR]().map(([i,n])=>`<div class="card click" onclick="masuk('${LR}',${i})"><b>${esc(n)}</b><div class="mu">${esc(em(LR,i))}</div></div>`).join('')}</div></div>`}
-function render(){const a=S.auth;$('me').innerHTML=a?esc(meU().nama)+' '+tag(RN[S.role]):'';$('out').style.display=a?'':'none';
- $('app').innerHTML=!a?loginV():S.role==='wali'?wali():S.view==='home'?home():kelasView()}
-function go(v,k){if(!S.auth)return;S.view=v;S.kid=k||null;S.tab='stream';S.tid=S.did=null;render()}
-render();
-</script></body></html>
+  const barData=ts.map(t=>{
+    const n=PN(PG(t.id_tugas,S.uid));
+    return{label:t.judul,val:n?n.nilai:0};
+  });
+  return `<div class="stack">
+    <div class="chart-card">
+      <div class="chart-title">Grafik Nilai Tugas Saya (${esc(k.nama_kelas)})</div>
+      <div class="chart-sub">Perbandingan nilai tiap tugas dengan KKM 75</div>
+      ${svgBarChart(barData,{kkm:75})}
+    </div>
+    <div class="card scroll">
+      <table>
+        <tr><th>Tugas</th><th>Status</th><th>Nilai</th><th>Umpan balik guru</th></tr>
+        ${ts.map(t=>{
+          const n=PN(PG(t.id_tugas,S.uid));
+          return `<tr><td><b>${esc(t.judul)}</b></td><td>${st(t,S.uid)}</td><td><b>${n?n.nilai:'-'}</b></td><td>${n?esc(n.umpan_balik):'-'}</td></tr>`;
+        }).join('')}
+      </table>
+    </div>
+  </div>`;
+}
+
+function laporan(k,G){
+  const ps=G?mem(k.id_kelas,1).map(m=>m.id_pelajar):[S.uid];
+  const ls=D.laporan_perkembangan.filter(l=>ps.includes(l.id_pelajar))
+    .sort((a,b)=>String(a.tanggal_dibuat).localeCompare(String(b.tanggal_dibuat))||a.id_pelajar-b.id_pelajar);
+
+  const periodTrend=PER.map(([pName])=>{
+    const vals=ls.filter(l=>l.periode===pName).map(l=>l.rekap_nilai);
+    if(!vals.length)return null;
+    return{label:pName.split(' ')[0],val:+(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1)};
+  }).filter(Boolean);
+
+  const barItems=G
+    ? mem(k.id_kelas).map(m=>{
+        const vals=ls.filter(l=>l.id_pelajar===m.id_pelajar).map(l=>l.rekap_nilai);
+        const avg=vals.length?+(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1):0;
+        return{label:pU(m.id_pelajar).nama.split(' ')[0],val:avg};
+      })
+    : ls.map(l=>({label:l.periode.split(' ')[0],val:l.rekap_nilai}));
+
+  return `<div class="stack">
+    <div class="between">
+      <h2 style="margin:0">Laporan & Grafik Perkembangan</h2>
+      ${G?`<div class="row"><select id="per" class="inline">${PER.map(p=>`<option>${p[0]}</option>`).join('')}</select><button class="b" onclick="genL(${k.id_kelas})">Buat laporan periode</button></div>`:''}
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">Tren Rata-rata Nilai per Periode</div>
+        <div class="chart-sub">${G?'Rata-rata seluruh pelajar kelas ini per periode':'Perkembangan nilai Anda tiap periode'}</div>
+        ${svgLineChart(periodTrend,{color:themeOf(k.id_kelas).solid})}
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">${G?'Perbandingan Rata-rata Laporan Pelajar':'Rekap Nilai per Periode'}</div>
+        <div class="chart-sub">Acuan garis KKM 75</div>
+        ${svgBarChart(barItems,{kkm:75})}
+      </div>
+    </div>
+    <div class="card scroll">
+      <table>
+        <tr><th>Pelajar</th><th>Periode</th><th>Rata-rata</th><th>Aktivitas</th><th>Guru</th><th>Dibuat</th></tr>
+        ${ls.map(l=>`<tr>
+          <td><b>${esc(pU(l.id_pelajar).nama)}</b></td>
+          <td>${l.periode}</td>
+          <td>${tag(l.rekap_nilai,l.rekap_nilai>=75?'ok':'wn')}</td>
+          <td>${esc(l.rekap_aktivitas)}</td>
+          <td>${esc(gU(l.id_guru).nama)}</td>
+          <td>${fmt(l.tanggal_dibuat)}</td>
+        </tr>`).join('')||'<tr><td colspan="6" class="mu">Belum ada laporan.</td></tr>'}
+      </table>
+    </div>
+  </div>`;
+}
+
+/* ==================== HALAMAN WALI ==================== */
+function wali(){
+  const w=D.wali_pelajar.find(x=>x.id_wali_pelajar===S.uid)||{no_telepon:'-'};
+  return `<div class="container">
+    <div style="margin-bottom:18px">
+      <h2 style="margin:0 0 4px">Pemantauan Perkembangan Pelajar</h2>
+      <div class="mu">${esc(wU(S.uid).nama)} · ${esc(w.no_telepon)} · Akses hanya-lihat (tidak dapat mengumpulkan tugas, menilai, atau berdiskusi)</div>
+    </div>
+    <div class="stack">
+      ${kids().map(p=>{
+        const s=sum(p),r=rowsOf(p);
+        const ls=D.laporan_perkembangan.filter(l=>l.id_pelajar===p).sort((a,b)=>String(a.tanggal_dibuat).localeCompare(String(b.tanggal_dibuat)));
+        const cl=D.keanggotaan_kelas.filter(m=>m.id_pelajar===p).map(m=>{
+          const k=K(m.id_kelas);
+          if(!k)return '';
+          return esc(k.nama_kelas)+' ('+esc(gU(k.id_guru).nama)+')'+(m.status==='keluar'?' – keluar':'');
+        }).filter(Boolean).join(' · ');
+        const n=r.filter(x=>x.pn).map(x=>x.pn.nilai);
+        const trendPts=ls.map(l=>({label:l.periode.split(' ')[0],val:l.rekap_nilai}));
+        const taskBars=r.filter(x=>x.pn).map(x=>({label:x.t.judul,val:x.pn.nilai}));
+
+        return `<div class="card" style="padding:20px 22px">
+          <div class="row" style="margin-bottom:14px">
+            ${avatar(pU(p).nama)}
+            <div>
+              <h3 style="margin:0">${esc(pU(p).nama)}</h3>
+              <div class="mu">${esc(pU(p).email)}</div>
+              <div class="mu">Kelas: ${cl}</div>
+            </div>
+          </div>
+
+          ${sc([
+            [s.tot,'Total tugas','#1a73e8'],
+            [n.length?(n.reduce((a,b)=>a+b,0)/n.length).toFixed(1):'-','Rata-rata nilai','#137333'],
+            [s.nilai,'Sudah dinilai','#1e8e3e'],
+            [s.tunggu,'Menunggu nilai','#e37400'],
+            [s.belum,'Belum dikerjakan','#c5221f'],
+            [s.tel,'Terlambat','#9334e6']
+          ])}
+
+          <div class="charts-grid">
+            <div class="chart-card">
+              <div class="chart-title">Grafik Tren Nilai Bulanan</div>
+              <div class="chart-sub">Berdasarkan laporan perkembangan periode</div>
+              ${svgLineChart(trendPts,{color:'#1a73e8'})}
+            </div>
+            <div class="chart-card">
+              <div class="chart-title">Grafik Nilai Tugas</div>
+              <div class="chart-sub">Nilai per tugas yang sudah dinilai (KKM 75)</div>
+              ${svgBarChart(taskBars,{kkm:75})}
+            </div>
+          </div>
+
+          <h3>Tugas & Umpan Balik Guru</h3>
+          <div class="scroll" style="margin-bottom:16px">
+            <table>
+              <tr><th>Kelas</th><th>Tugas</th><th>Tenggat</th><th>Status</th><th>Umpan balik</th></tr>
+              ${r.map(x=>`<tr><td>${esc(x.k.nama_kelas)}</td><td><b>${esc(x.t.judul)}</b></td><td>${fmt(x.t.tenggat)}</td><td>${st(x.t,p)}</td><td>${x.pn?esc(x.pn.umpan_balik):'-'}</td></tr>`).join('')}
+            </table>
+          </div>
+
+          <h3>Laporan Perkembangan</h3>
+          <div class="scroll">
+            <table>
+              <tr><th>Periode</th><th>Rata-rata</th><th>Aktivitas</th><th>Dibuat</th></tr>
+              ${ls.map(l=>`<tr><td>${l.periode}</td><td>${tag(l.rekap_nilai,l.rekap_nilai>=75?'ok':'wn')}</td><td>${esc(l.rekap_aktivitas)}</td><td>${fmt(l.tanggal_dibuat)}</td></tr>`).join('')||'<tr><td colspan="4" class="mu">Belum ada laporan.</td></tr>'}
+            </table>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+/* ==================== AKSI CRUD KE DATABASE MYSQL ==================== */
+async function saveN(tid,pid,i){
+  const v=$('n'+i).value, u=$('u'+i).value;
+  if(v===''||+v<0||+v>100)return toast('Nilai harus antara 0–100');
+  try{
+    await apiCall('save_nilai',{id_tugas:tid,id_pelajar:pid,id_guru:S.uid,nilai:+v,umpan_balik:u});
+    toast('Penilaian tersimpan');
+    await syncDB(true);
+  }catch(e){toast(e.message)}
+}
+async function kumpul(tid){
+  const f=$('bk').value.trim();if(!f)return toast('Isi nama berkas dahulu');
+  try{
+    await apiCall('kumpul_tugas',{id_tugas:tid,id_pelajar:S.uid,berkas:f});
+    toast('Tugas berhasil diserahkan');
+    await syncDB(true);
+  }catch(e){toast(e.message)}
+}
+function tugasForm(){
+  openM(`<h3>Buat tugas baru</h3>
+    <label>Judul tugas</label><input id="f1" placeholder="contoh: Latihan Bab 3">
+    <label>Instruksi</label><textarea id="f2" rows="3" placeholder="Tuliskan petunjuk pengerjaan..."></textarea>
+    <label>Tenggat</label><input id="f3" type="datetime-local" value="2026-12-20T23:59">
+    <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="g" onclick="closeM()">Batal</button><button class="b" onclick="addT()">Publikasikan</button></div>`);
+}
+async function addT(){
+  const j=$('f1').value.trim();if(!j)return toast('Judul wajib diisi');
+  const tgl=$('f3').value.replace('T',' ')+':00';
+  try{
+    await apiCall('add_tugas',{id_kelas:S.kid,judul:j,instruksi:$('f2').value,tenggat:tgl});
+    closeM();toast('Tugas dipublikasikan');
+    await syncDB(true);
+  }catch(e){toast(e.message)}
+}
+async function delT(i){
+  if(!confirm('Yakin ingin menghapus tugas ini beserta semua pengumpulan dan nilainya?'))return;
+  try{
+    await apiCall('del_tugas',{id_tugas:i});
+    S.tid=null;toast('Tugas dihapus');
+    await syncDB(true);
+  }catch(e){toast(e.message)}
+}
+function materiForm(){
+  openM(`<h3>Unggah materi</h3>
+    <label>Judul materi</label><input id="f1">
+    <label>Deskripsi</label><input id="f2">
+    <label>Nama berkas</label><input id="f3" placeholder="contoh: bab3.pdf">
+    <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="g" onclick="closeM()">Batal</button><button class="b" onclick="addM()">Unggah</button></div>`);
+}
+async function addM(){
+  const j=$('f1').value.trim(),b=$('f3').value.trim();if(!j||!b)return toast('Judul & nama berkas wajib diisi');
+  try{
+    await apiCall('add_materi',{id_kelas:S.kid,judul:j,deskripsi:$('f2').value,berkas:b});
+    closeM();toast('Materi berhasil diunggah');
+    await syncDB(true);
+  }catch(e){toast(e.message)}
+}
+async function delM(i){
+  try{
+    await apiCall('del_materi',{id_materi:i});
+    toast('Materi dihapus');
+    await syncDB(true);
+  }catch(e){toast(e.message)}
+}
+function dForm(){
+  openM(`<h3>Topik diskusi baru</h3>
+    <label>Topik</label><input id="f1" placeholder="Tulis pertanyaan atau pengumuman kelas...">
+    <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="g" onclick="closeM()">Batal</button><button class="b" onclick="addD()">Buat</button></div>`);
+}
+async function addD(){
+  const v=$('f1').value.trim();if(!v)return toast('Topik wajib diisi');
+  try{
+    await apiCall('add_diskusi',{id_kelas:S.kid,topik:v});
+    closeM();S.tab='diskusi';toast('Topik diskusi dibuat');
+    await syncDB(true);
+  }catch(e){toast(e.message)}
+}
+async function addK(d){
+  const v=$('ki').value.trim();if(!v)return toast('Komentar tidak boleh kosong');
+  try{
+    await apiCall('add_komentar',{id_diskusi:d,id_pengguna:meU().id_pengguna,isi:v});
+    await syncDB(true);
+  }catch(e){toast(e.message)}
+}
+function kelasForm(){
+  openM(`<h3>Buat kelas baru</h3>
+    <label>Nama kelas (wajib)</label><input id="f1" placeholder="contoh: X-C Biologi">
+    <label>Mata pelajaran (wajib)</label><input id="f2" placeholder="contoh: Biologi">
+    <label>Deskripsi</label><input id="f3" placeholder="Keterangan singkat kelas">
+    <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="g" onclick="closeM()">Batal</button><button class="b" onclick="addKelas()">Buat</button></div>`);
+}
+async function addKelas(){
+  const n=$('f1').value.trim(),m=$('f2').value.trim();
+  if(!n||!m)return toast('Nama kelas & mata pelajaran wajib diisi');
+  try{
+    const res=await apiCall('add_kelas',{id_guru:S.uid,nama_kelas:n,mata_pelajaran:m,deskripsi:$('f3').value});
+    closeM();toast('Kelas berhasil dibuat! Kode: '+res.kode_kelas);
+    await syncDB(true);
+  }catch(e){toast(e.message)}
+}
+function joinForm(){
+  openM(`<h3>Gabung ke kelas</h3>
+    <p class="mu" style="margin:0 0 8px">Mintalah kode kelas kepada pengajar, lalu masukkan di sini.</p>
+    <label>Kode kelas</label><input id="f1" placeholder="contoh: INF10B3">
+    <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="g" onclick="closeM()">Batal</button><button class="b" onclick="joinK()">Gabung</button></div>`);
+}
+async function joinK(){
+  const kode=$('f1').value.trim().toUpperCase();
+  if(!kode)return toast('Masukkan kode kelas');
+  try{
+    const res=await apiCall('join_kelas',{kode_kelas:kode,id_pelajar:S.uid});
+    closeM();toast('Berhasil bergabung ke '+res.nama_kelas);
+    await syncDB(true);
+  }catch(e){toast(e.message)}
+}
+async function keluarK(i){
+  if(!confirm('Yakin ingin keluar dari kelas ini?'))return;
+  try{
+    await apiCall('keluar_kelas',{id_kelas:i,id_pelajar:S.uid});
+    toast('Anda telah keluar dari kelas');
+    S.view='home';S.kid=null;
+    await syncDB(true);
+  }catch(e){toast(e.message)}
+}
+async function genL(kid){
+  const p=$('per').value, mo=PER.find(x=>x[0]===p)[1];
+  try{
+    const res=await apiCall('gen_laporan',{id_kelas:kid,periode:p,bulan:mo});
+    toast(res.count+' laporan berhasil diperbarui');
+    await syncDB(true);
+  }catch(e){toast(e.message)}
+}
+
+/* ==================== RENDER UTAMA ==================== */
+function render(){
+  hideTip();
+  const a=S.auth&&DB_OK;
+  $('menuBtn').style.display=a?'':'none';
+  $('out').style.display=a?'inline-flex':'none';
+  $('quickAdd').style.display=(a&&S.role!=='wali')?'':'none';
+  $('quickAdd').title=S.role==='guru'?'Buat kelas':'Gabung kelas';
+
+  $('crumb').innerHTML=(a&&S.view==='kelas'&&K(S.kid))
+    ? `<span class="sep">›</span><span class="cname">${esc(K(S.kid).nama_kelas)}</span>`
+    : (a&&S.view==='todo')
+      ? `<span class="sep">›</span><span class="cname">${S.role==='guru'?'Untuk Dinilai':'Daftar Tugas'}</span>`
+      : '';
+
+  $('me').innerHTML=a
+    ? `<div class="user-chip">${avatar(meU().nama,'sm')}<span style="font-size:13px;font-weight:500">${esc(meU().nama)}</span>${tag(RN[S.role])}</div>`
+    : '';
+
+  renderSubtabs();
+  renderSidebar();
+  applySide();
+
+  $('app').innerHTML=!DB_OK?dbErrorView():!S.auth?loginV():S.role==='wali'?wali():S.view==='todo'?todoView():S.view==='home'?home():kelasView();
+}
+
+(async function init(){
+  await syncDB(true);
+  if(DB_OK){
+    loadSession();
+    render();
+  }
+})();
+</script>
+</body>
+</html>
+Locating downloaded files in user directories
