@@ -474,7 +474,7 @@ const EMPTY_D = {
   pengguna:[], guru:[], pelajar:[], wali_pelajar:[],
   hubungan_wali_pelajar:[], kelas:[], keanggotaan_kelas:[],
   materi:[], tugas:[], pengumpulan:[], penilaian:[],
-  diskusi:[], komentar:[], laporan_perkembangan:[]
+  diskusi:[], komentar:[], laporan_perkembangan:[], rekap_mingguan:[]
 };
 let D = JSON.parse(JSON.stringify(EMPTY_D));
 let DB_OK = false;
@@ -622,6 +622,8 @@ async function apiCall(action, payload = {}) {
       }
       data[t] = results[idx].data || [];
     });
+    const q = await client.from('rekap_mingguan').select('*');
+    data.rekap_mingguan = !q.error && q.data && q.data.length ? q.data : quizFallback();
     return { ok: true, data, server_time: now };
   }
 
@@ -1706,6 +1708,223 @@ function nilai(k,G){
   </div>`;
 }
 
+/* ==================== KUIS MINGGUAN & PREDIKSI RISIKO ==================== */
+// Cadangan dari CSV (id_pelajar,minggu,rata_nilai,belum_kumpul), dipakai jika tabel rekap_mingguan belum ada
+const QUIZ_CSV = `
+1,2026-08-03,86.50,0
+1,2026-08-10,83.67,0
+1,2026-08-17,89.50,0
+1,2026-08-24,87.00,0
+1,2026-08-31,83.50,0
+1,2026-09-07,90.50,0
+1,2026-09-14,82.67,0
+1,2026-09-21,89.67,0
+1,2026-09-28,91.50,0
+1,2026-10-05,85.00,0
+1,2026-10-12,87.00,0
+1,2026-10-19,87.50,0
+1,2026-10-26,91.67,1
+2,2026-08-03,87.50,0
+2,2026-08-10,87.67,0
+2,2026-08-17,85.67,0
+2,2026-08-24,76.50,2
+2,2026-08-31,75.50,0
+2,2026-09-07,75.00,0
+2,2026-09-14,76.67,0
+2,2026-09-21,75.80,0
+2,2026-09-28,73.00,0
+2,2026-10-05,67.00,0
+2,2026-10-12,77.67,0
+2,2026-10-19,64.50,0
+2,2026-10-26,64.25,0
+3,2026-08-03,89.00,0
+3,2026-08-10,87.33,0
+3,2026-08-17,89.00,0
+3,2026-08-24,89.00,0
+3,2026-08-31,88.50,0
+3,2026-09-07,81.00,0
+3,2026-09-14,87.00,0
+3,2026-09-21,88.75,1
+3,2026-09-28,83.00,0
+3,2026-10-05,94.00,0
+3,2026-10-12,92.50,0
+3,2026-10-19,87.50,0
+3,2026-10-26,90.33,0
+4,2026-08-03,61.50,0
+4,2026-08-10,65.67,0
+4,2026-08-17,60.33,0
+4,2026-08-24,53.50,0
+4,2026-08-31,49.00,0
+4,2026-09-07,40.50,0
+4,2026-09-14,57.67,0
+4,2026-09-21,50.67,1
+4,2026-09-28,36.00,1
+4,2026-10-05,40.00,1
+4,2026-10-12,53.00,1
+4,2026-10-19,null,2
+4,2026-10-26,29.00,2
+5,2026-08-03,87.67,0
+5,2026-08-10,88.25,0
+5,2026-08-17,82.50,0
+5,2026-08-24,85.83,1
+5,2026-08-31,86.67,0
+5,2026-09-07,91.33,0
+5,2026-09-14,85.00,0
+5,2026-09-21,89.00,0
+5,2026-09-28,83.67,0
+5,2026-10-05,85.50,0
+5,2026-10-12,85.50,0
+5,2026-10-19,91.33,0
+5,2026-10-26,91.50,0
+6,2026-08-03,85.50,0
+6,2026-08-10,81.00,0
+6,2026-08-17,82.67,0
+6,2026-08-24,88.75,0
+6,2026-08-31,89.50,0
+6,2026-09-07,89.00,0
+6,2026-09-14,80.00,0
+6,2026-09-21,91.33,1
+6,2026-09-28,91.00,0
+6,2026-10-05,94.50,0
+6,2026-10-12,86.00,0
+6,2026-10-19,95.00,0
+6,2026-10-26,92.75,0
+7,2026-08-03,84.50,0
+7,2026-08-10,90.00,0
+7,2026-08-17,89.00,0
+7,2026-08-24,88.00,0
+7,2026-08-31,84.50,0
+7,2026-09-07,91.00,0
+7,2026-09-14,86.00,0
+7,2026-09-21,91.00,0
+7,2026-09-28,89.00,0
+7,2026-10-05,90.33,0
+7,2026-10-12,87.00,1
+7,2026-10-19,89.50,1
+7,2026-10-26,91.67,0
+8,2026-08-03,57.50,0
+8,2026-08-10,55.00,1
+8,2026-08-17,56.50,0
+8,2026-08-24,60.67,2
+8,2026-08-31,73.00,2
+8,2026-09-07,44.00,0
+8,2026-09-14,48.50,0
+8,2026-09-21,39.00,2
+8,2026-09-28,42.00,1
+8,2026-10-05,44.67,0
+8,2026-10-12,41.00,1
+8,2026-10-19,42.33,0
+8,2026-10-26,31.67,1
+9,2026-08-03,83.00,0
+9,2026-08-10,84.50,0
+9,2026-08-17,81.00,1
+9,2026-08-24,78.67,0
+9,2026-08-31,75.33,0
+9,2026-09-07,77.00,0
+9,2026-09-14,71.00,0
+9,2026-09-21,73.50,2
+9,2026-09-28,72.00,1
+9,2026-10-05,77.50,1
+9,2026-10-12,64.00,0
+9,2026-10-19,71.00,1
+9,2026-10-26,59.50,1
+10,2026-08-03,83.00,0
+10,2026-08-10,82.50,0
+10,2026-08-17,88.00,0
+10,2026-08-24,86.50,0
+10,2026-08-31,88.67,0
+10,2026-09-07,84.50,0
+10,2026-09-14,90.00,0
+10,2026-09-21,89.67,0
+10,2026-09-28,89.50,0
+10,2026-10-05,88.00,0
+10,2026-10-12,91.50,0
+10,2026-10-19,92.00,0
+10,2026-10-26,91.50,2
+11,2026-08-03,60.00,0
+11,2026-08-10,59.50,0
+11,2026-08-17,58.00,0
+11,2026-08-24,58.00,0
+11,2026-08-31,61.00,1
+11,2026-09-07,46.00,1
+11,2026-09-14,43.00,1
+11,2026-09-21,45.67,1
+11,2026-09-28,38.50,0
+11,2026-10-05,50.00,1
+11,2026-10-12,36.50,0
+11,2026-10-19,27.00,1
+11,2026-10-26,32.00,1
+12,2026-08-03,88.50,0
+12,2026-08-10,85.50,0
+12,2026-08-17,86.00,0
+12,2026-08-24,85.60,0
+12,2026-08-31,91.33,0
+12,2026-09-07,91.50,0
+12,2026-09-14,85.50,0
+12,2026-09-21,92.50,0
+12,2026-09-28,90.00,0
+12,2026-10-05,89.00,0
+12,2026-10-12,93.00,0
+12,2026-10-19,90.00,0
+12,2026-10-26,92.25,0
+`;
+const quizFallback=()=>QUIZ_CSV.trim().split('\n').map(r=>{const[id_pelajar,minggu,rata_nilai,belum_kumpul]=r.split(',');return{id_pelajar,minggu,rata_nilai,belum_kumpul}});
+
+const KKM=75, HORIZON=4, WINDOW=8;
+function forecast(pid){
+  const rows=D.rekap_mingguan.filter(r=>Number(r.id_pelajar)===pid)
+    .sort((a,b)=>String(a.minggu).localeCompare(String(b.minggu)));
+  if(!rows.length)return null;
+  const t0=Date.parse(rows[0].minggu);
+  const all=rows.map(r=>({x:(Date.parse(r.minggu)-t0)/6048e5,
+    y:parseFloat(r.rata_nilai)})).filter(p=>Number.isFinite(p.y));
+  if(all.length<4)return null;
+  const pts=all.slice(-WINDOW), n=pts.length;
+  const mx=pts.reduce((a,p)=>a+p.x,0)/n, my=pts.reduce((a,p)=>a+p.y,0)/n;
+  const slope=pts.reduce((a,p)=>a+(p.x-mx)*(p.y-my),0)/pts.reduce((a,p)=>a+(p.x-mx)**2,0);
+  const last=all[all.length-1].x;
+  const pred=Math.min(100,Math.max(0,my+slope*(last+HORIZON-mx)));
+  const avg4=all.slice(-4).reduce((a,p)=>a+p.y,0)/Math.min(4,all.length);
+  const miss=rows.slice(-4).reduce((a,r)=>a+Number(r.belum_kumpul||0),0);
+  const level=pred<KKM&&avg4<KKM?2:(pred<KKM||avg4<KKM||miss>=3||(slope<-1&&pred<80))?1:0;
+  const why=[];
+  if(avg4<KKM)why.push('rata-rata 4 minggu di bawah KKM');
+  if(slope<=-0.5)why.push(`nilai turun ${(-slope).toFixed(1)} poin/minggu`);
+  if(miss)why.push(`${miss} tugas belum dikumpulkan (4 minggu)`);
+  if(!why.length&&pred<KKM)why.push('prediksi di bawah KKM');
+  return{all,avg4,pred,slope,miss,level,why:why.join(', ')||'stabil'};
+}
+
+function spark(f,color){
+  const end=f.all[f.all.length-1], max=end.x+HORIZON;
+  const X=x=>4+x/max*152, Y=y=>44-y/100*40;
+  return `<svg width="160" height="48" viewBox="0 0 160 48" role="img" aria-label="Tren nilai, prediksi ${f.pred.toFixed(1)}">
+    <line x1="4" x2="156" y1="${Y(KKM)}" y2="${Y(KKM)}" stroke="#9aa0a6" stroke-dasharray="2 3"/>
+    <polyline fill="none" stroke="${color}" stroke-width="2" points="${f.all.map(p=>X(p.x)+','+Y(p.y)).join(' ')}"/>
+    <line x1="${X(end.x)}" y1="${Y(end.y)}" x2="${X(max)}" y2="${Y(f.pred)}" stroke="${color}" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="${X(max)}" cy="${Y(f.pred)}" r="3" fill="${color}"/></svg>`;
+}
+
+function riskPanel(k){
+  const list=mem(k.id_kelas).map(m=>({id:m.id_pelajar,f:forecast(m.id_pelajar)}))
+    .sort((a,b)=>(b.f?b.f.level:-1)-(a.f?a.f.level:-1)||(a.f?a.f.pred:0)-(b.f?b.f.pred:0));
+  const L=[['Aman','ok','#1e8e3e'],['Perlu dipantau','wn','#e37400'],['Berisiko tidak lulus','err','#d93025']];
+  const count=i=>list.filter(x=>x.f&&x.f.level===i).length;
+  return `${sc([[count(2),'Berisiko tidak lulus','#d93025'],[count(1),'Perlu dipantau','#e37400'],[count(0),'Aman','#1e8e3e']])}
+    <div class="card scroll" style="margin-bottom:20px">
+      <div class="chart-title">Prediksi pelajar yang perlu perhatian</div>
+      <div class="chart-sub">Perkiraan nilai ${HORIZON} minggu ke depan dari tren ${WINDOW} minggu terakhir kuis mingguan (gabungan, bukan per mata pelajaran). KKM ${KKM}. Garis putus-putus adalah prediksi; gunakan sebagai peringatan dini, bukan keputusan kelulusan.</div>
+      <table>
+        <tr><th>Pelajar</th><th>Tren & prediksi</th><th>Rata-rata 4 minggu</th><th>Prediksi</th><th>Status</th><th>Alasan</th></tr>
+        ${list.map(({id,f})=>f?`<tr>
+          <td><b>${esc(pU(id).nama)}</b></td><td>${spark(f,L[f.level][2])}</td>
+          <td>${f.avg4.toFixed(1)}</td><td><b>${f.pred.toFixed(1)}</b></td>
+          <td>${tag(L[f.level][0],L[f.level][1])}</td><td>${f.why}</td></tr>`
+        :`<tr><td><b>${esc(pU(id).nama)}</b></td><td colspan="5" class="mu">Data kuis belum cukup (minimal 4 minggu).</td></tr>`).join('')||'<tr><td colspan="6" class="mu">Belum ada pelajar di kelas ini.</td></tr>'}
+      </table>
+    </div>`;
+}
+
 function laporan(k,G){
   const ps=G?mem(k.id_kelas,1).map(m=>m.id_pelajar):[S.uid];
   const ls=D.laporan_perkembangan.filter(l=>ps.includes(l.id_pelajar))
@@ -1730,6 +1949,7 @@ function laporan(k,G){
       <h2 style="margin:0">Laporan & Grafik Perkembangan</h2>
       ${G?`<div class="row"><select id="per" class="inline">${PER.map(p=>`<option>${p[0]}</option>`).join('')}</select><button class="b" onclick="genL(${k.id_kelas})">Buat laporan periode</button></div>`:''}
     </div>
+    ${G?riskPanel(k):''}
     <div class="charts-grid">
       <div class="chart-card">
         <div class="chart-title">Tren Rata-rata Nilai per Periode</div>
