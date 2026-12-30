@@ -490,6 +490,7 @@ button.btn-logout:active{
   </div>
   <span class="sp"></span>
   <button class="icon-btn" id="quickAdd" onclick="quickAction()" title="Buat atau gabung kelas" style="display:none;font-size:24px">+</button>
+  <button class="icon-btn" id="quickDel" onclick="hapusKelasForm()" title="Hapus kelas" style="display:none;font-size:24px">−</button>
   <div id="me"></div>
   <button class="btn-logout" id="out" onclick="logout()" style="display:none" title="Keluar dari akun">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1346,7 +1347,10 @@ function home(){
         <h2 style="margin:0">${G?'Kelas yang Anda ampu':'Kelas Anda'}</h2>
         <div class="mu">Ringkasan kelas dan grafik perkembangan semester ganjil 2026</div>
       </div>
+      <div class="row">
       <button class="b pill" onclick="${G?'kelasForm()':'joinForm()'}">${G?'+ Buat kelas':'+ Gabung kelas'}</button>
+      ${G?'<button class="danger" style="border-radius:999px;padding:10px 20px" onclick="hapusKelasForm()">− Hapus kelas</button>':''}
+      </div>
     </div>
     ${statsHtml}
     ${chartsHtml}
@@ -2398,6 +2402,42 @@ async function addKelas(){
     await syncDB(true);
   }catch(e){toast(e.message)}
 }
+function hapusKelasForm(){
+  if(S.role!=='guru')return;
+  const ks=myK();
+  if(!ks.length)return toast('Belum ada kelas untuk dihapus');
+  openM(`<h3>Hapus kelas</h3>
+    <label>Pilih kelas</label><select id="f1">${ks.map(k=>`<option value="${k.id_kelas}" ${S.view==='kelas'&&S.kid===k.id_kelas?'selected':''}>${esc(k.nama_kelas)} - ${esc(k.mata_pelajaran)}</option>`).join('')}</select>
+    <p class="mu" style="margin:10px 0 0">Tugas, nilai, materi, diskusi, dan anggota di kelas ini ikut terhapus permanen.</p>
+    <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="g" onclick="closeM()">Batal</button><button class="danger" onclick="hapusKelas()">Hapus</button></div>`);
+}
+async function hapusKelas(){
+  const id=Number($('f1').value),k=K(id);
+  if(!k||k.id_guru!==S.uid)return toast('Kelas tidak ditemukan');
+  if(!confirm('Yakin hapus kelas "'+k.nama_kelas+'"? Tindakan ini tidak bisa dibatalkan.'))return;
+  try{
+    const client=getSB();
+    const hapus=async(tabel,kolom,nilai)=>{
+      if(!nilai.length)return;
+      const {error}=await client.from(tabel).delete().in(kolom,nilai);
+      if(error)throw new Error(error.message);
+    };
+    const tugas=D.tugas.filter(t=>t.id_kelas===id).map(t=>t.id_tugas);
+    const kumpul=D.pengumpulan.filter(p=>tugas.includes(p.id_tugas)).map(p=>p.id_pengumpulan);
+    const diskusi=D.diskusi.filter(d=>d.id_kelas===id).map(d=>d.id_diskusi);
+    await hapus('penilaian','id_pengumpulan',kumpul);
+    await hapus('pengumpulan','id_tugas',tugas);
+    await hapus('komentar','id_diskusi',diskusi);
+    for(const t of ['tugas','diskusi','materi','keanggotaan_kelas'])await hapus(t,'id_kelas',[id]);
+    const {data,error}=await client.from('kelas').delete().eq('id_kelas',id).select();
+    if(error)throw new Error(error.message);
+    if(!data.length)throw new Error('Kelas gagal dihapus. Cek izin DELETE (RLS) di Supabase.');
+    closeM();
+    if(S.kid===id){S.view='home';S.kid=null;S.tab='stream';S.tid=S.did=null}
+    toast('Kelas berhasil dihapus');
+  }catch(err){toast(err.message)}
+  await syncDB(true);
+}
 function joinForm(){
   openM(`<h3>Gabung ke kelas</h3>
     <p class="mu" style="margin:0 0 8px">Mintalah kode kelas kepada pengajar, lalu masukkan di sini.</p>
@@ -2447,6 +2487,7 @@ function render(){
   $('out').style.display=a?'inline-flex':'none';
   $('quickAdd').style.display=(a&&S.role!=='wali')?'':'none';
   $('quickAdd').title=S.role==='guru'?'Buat kelas':'Gabung kelas';
+  $('quickDel').style.display=(a&&S.role==='guru')?'':'none';
 
   $('crumb').innerHTML=(a&&S.view==='kelas'&&K(S.kid))
     ? `<span class="sep">›</span><span class="cname">${esc(K(S.kid).nama_kelas)}</span>`
